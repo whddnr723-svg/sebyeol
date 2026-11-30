@@ -25,7 +25,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1128m" charset="utf-8"></script>
+<script src="style.js?v=1130c" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -77,19 +77,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1128m" charset="utf-8"></script>
-<script src="field.js?v=1128m" charset="utf-8"></script>
-<script src="pixel.js?v=1128m" charset="utf-8"></script>
-<script src="hero.js?v=1128m" charset="utf-8"></script>
-<script src="people.js?v=1128m" charset="utf-8"></script>
-<script src="beasts.js?v=1128m" charset="utf-8"></script>
-<script src="spirits.js?v=1128m" charset="utf-8"></script>
-<script src="foes.js?v=1128m" charset="utf-8"></script>
-<script src="fx.js?v=1128m" charset="utf-8"></script>
-<script src="skills.js?v=1128m" charset="utf-8"></script>
-<script src="story.js?v=1128m" charset="utf-8"></script>
-<script src="en.js?v=1128m" charset="utf-8"></script>
-<script src="sfx.js?v=1128m" charset="utf-8"></script>
+<script src="data.js?v=1130c" charset="utf-8"></script>
+<script src="field.js?v=1130c" charset="utf-8"></script>
+<script src="pixel.js?v=1130c" charset="utf-8"></script>
+<script src="hero.js?v=1130c" charset="utf-8"></script>
+<script src="people.js?v=1130c" charset="utf-8"></script>
+<script src="beasts.js?v=1130c" charset="utf-8"></script>
+<script src="spirits.js?v=1130c" charset="utf-8"></script>
+<script src="foes.js?v=1130c" charset="utf-8"></script>
+<script src="fx.js?v=1130c" charset="utf-8"></script>
+<script src="skills.js?v=1130c" charset="utf-8"></script>
+<script src="story.js?v=1130c" charset="utf-8"></script>
+<script src="en.js?v=1130c" charset="utf-8"></script>
+<script src="sfx.js?v=1130c" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -204,7 +204,7 @@ function schoolHit(a,t,foes,d){const sc=a.school;
     else{t.burnU=B.t+2.5;t.burnD=Math.max(t.burnD||0,a.dmg*.18);}}
   else if(sc==='hex'){t.weakU=B.t+2.5;}}
 function attack(a,t,foes,allies){a.n++;const d=a.dmg*(a.amp||1)*(a.weakU>B.t?.75:1),far=a.range>1.5,st=a.star||1,s3=v=>v[st-1],fx=o=>B.fx.push(o);
-  {const b=a.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol'),m=STRIKE[b]?moveOf(b,a.n):null;a.mvPose=m&&m.pose;a.mvHit=m&&m.hit;}
+  {const b=a.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol'),m=STRIKE[b]?moveOf(b,a.n):null;a.mvPose=m&&m.pose;if((a.k==='boss'||a.ai==='smash')&&a.n%3===0)a.mvPose='smash';a.mvHit=m&&m.hit;}
   a.atkT=.3;a.amp=0;const L=dist(a,t)||1;a.adx=(t.x-a.x)/L;a.ady=(t.y-a.y)/L;a.face=t.x<a.x-.05?-1:1;
   const ang=Math.atan2(a.ady,a.adx),ec=a.side?'#ff9aa5':'#fff',pc=a.side?'#ff9aa5':a.col,near=(p,R)=>foes.filter(f=>f.hp>0&&dist(p,f)<=R);
   if(!(a.side===0&&a.skN&&a.n%a.skN===0)){
@@ -213,7 +213,7 @@ function attack(a,t,foes,allies){a.n++;const d=a.dmg*(a.amp||1)*(a.weakU>B.t?.75
     if(!far&&a.side===0&&a.k==='asn')assassinHit(a,t,d);
     if(far){const mg=a.side===0&&a.k==='mag'&&a.school,mc=mg?a.schoolC:pc;sfx(mg?(a.school==='hex'?'hex':'magic'):'shot');fx({p:a.proj||'orb',x1:a.x,y1:a.y,x2:t.x,y2:t.y,t:mg?.22:.16,c:mc});fx(mg?{k:SCHOOLH[a.school],x:t.x,y:t.y,r:.45,t:.4,d:.2,c:mc}:{k:'spark',x:t.x,y:t.y,t:.2,d:.14,c:pc});}
     else{sfx(a.mvHit==='bite'?'bite':(a.mvHit==='slash'||a.mot==='slash')?'slash':'hit');if(a.mvHit==='shuriken')fx({p:'shuriken',x1:a.x,y1:a.y,x2:t.x,y2:t.y,t:.14});fx({k:a.mvHit==='shuriken'?'spark':a.mvHit?a.mvHit:a.mot==='maul'?(a.n%2?'bite':'claw'):a.mot==='punch'?'ring':a.mot==='pounce'?'claw':a.mot==='swoop'?'claw':'slash',r:.35,x:t.x,y:t.y,a:ang,t:.22,d:.1,c:ec,big:a.mot==='slash'?1:0});fx({k:'spark',x:t.x,y:t.y,t:.2,d:.14,c:ec});}
-    if((a.k==='boss'||a.ai==='smash')&&a.n%3===0){for(const f of near(t,1.3))hit(a,f,d);fx({k:'shock',x:t.x,y:t.y,r:1.3,t:.45,d:.1,c:'#ff6b7a'});B.shake=.2;}else hit(a,t,d);
+    if((a.k==='boss'||a.ai==='smash')&&a.n%3===0){for(const f of near(t,1.3))hit(a,f,d);fx({k:'slam',x:t.x,y:t.y,r:1.3,t:.7,d:.08,c:a.k==='boss'?'#ff6b7a':'#e0a060',sd:Math.random()*6});fx({k:'spark',x:t.x,y:t.y-.2,t:.25,d:.08,big:1,c:'#fff6e0'});B.shake=a.k==='boss'?.4:.2;}else{hit(a,t,d);if(a.k==='boss'&&a.n%3===2)fx({k:'warn',x:t.x,y:t.y,r:1.3,t:.95/a.as,fol:t});}
     if(a.bounce){let from=t;const used=[t];for(let i=0;i<a.bounce;i++){const o=foes.filter(f=>f.hp>0&&!used.includes(f)&&dist(from,f)<=2.2).sort((p,q)=>dist(from,p)-dist(from,q))[0];
       if(!o)break;hit(a,o,a.dmg*.5);fx({p:'arrow',x1:from.x,y1:from.y,x2:o.x,y2:o.y,t:.12,d:.16+i*.12,c:'#ffe9a8'});used.push(o);from=o;}}
     return;}
@@ -250,7 +250,7 @@ function step(dt){if(!B)return;B.t+=dt;
     if(e.side===0&&(e.reb||B.revive)){if(e.reb)e.reb=0;else B.revive=0;e.hp=e.max*.5;e.inv=B.t+1.2;B.fx.push({txt:L('불굴!','Undying!'),x:e.x,y:e.y-.65,t:.9});B.fx.push({x:e.x,y:e.y,r:.8,t:.4,c:'#ffc94d',fill:1});continue;}
     e.gone=1;e.die=.45;B.dead.push(e);
     if(e.ai==='bomb'){for(const f of P)if(f.hp>0&&dist(e,f)<=1.4)hit({},f,e.dmg*4);B.fx.push({k:'boom',x:e.x,y:e.y,r:1.4,t:.5,c:'#ff8a3d'});B.shake=.15;}}
-  B.ents=E.filter(e=>e.hp>0);for(const f of B.fx){if(f.d>0){f.d-=dt;continue;}if(f.T===undefined)f.T=f.t;f.t-=dt;}B.fx=B.fx.filter(f=>f.t>0);if(B.shake>0)B.shake-=dt;
+  B.ents=E.filter(e=>e.hp>0);for(const f of B.fx){if(f.fol&&f.fol.hp>0){f.x=f.fol.x;f.y=f.fol.y;}if(f.d>0){f.d-=dt;continue;}if(f.T===undefined)f.T=f.t;f.t-=dt;}B.fx=B.fx.filter(f=>f.t>0);if(B.shake>0)B.shake-=dt;
   const pa=B.ents.some(e=>e.side===0),na=B.ents.some(e=>e.side===1);
   if(!na&&!B.q.length)endBattle(true);else if(!pa||B.t>LIMIT)endBattle(false);}
 function endBattle(win){let dmgTaken=0;
@@ -411,8 +411,9 @@ let curSyn,pv=[];function draw(){curSyn=synergy();cx.setTransform(dpr,0,0,dpr,0,
   if(B){
     for(const z of B.zones)drawZone(cx,cs,z);
     for(const e of B.dead){cx.globalAlpha=Math.max(0,e.die/.45);drawUnit(e.x*cs,e.y*cs,e);}
-    cx.globalAlpha=1;for(const e of [...B.ents].sort((a,b)=>a.y-b.y))drawUnit(e.x*cs,e.y*cs,e);
-    for(const f of B.fx)if(!(f.d>0))drawFx(cx,cs,W,f);
+    cx.globalAlpha=1;const GF=f=>f.k==='warn'||f.k==='slam';for(const f of B.fx)if(!(f.d>0)&&GF(f))drawFx(cx,cs,W,f);
+    for(const e of [...B.ents].sort((a,b)=>a.y-b.y))drawUnit(e.x*cs,e.y*cs,e);
+    for(const f of B.fx)if(!(f.d>0)&&!GF(f))drawFx(cx,cs,W,f);
     cx.globalAlpha=1;
     cx.font=Math.round(cs*.28)+'px Jua,sans-serif';cx.textAlign='right';cx.textBaseline='top';cx.fillStyle='#9aa5d1';cx.fillText(Math.max(0,Math.ceil(LIMIT-B.t))+L('초','s'),W-8,6);}
   else S.board.forEach((u,i)=>{if(!u||(drag&&drag.moved&&drag.u===u))return;const [x,y]=slotXY({z:'b',i});unitAt(u,x,y,{z:'b',i});});

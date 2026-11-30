@@ -1,7 +1,7 @@
 /* ---------- attack motions (ASCII only): which weapon each sprite uses, three moves per weapon,
    and the sprites that have strike frames ---------- */
 /* weapon of each sprite id */
-const WEAPON={hanbyeol:'blade',sword:'blade',sling:'sling',mage:'staff',archer:'bow',ninja:'dagger',paladin:'blade',mugyeol:'blade',geumbyeol:'none',grunt:'none',skull:'bow',ogre:'club',shield:'blade',shaman:'staff',wolf:'claw',bear:'claw',fox:'fire',panther:'stalk',hawk:'talon',wolfking:'stalk',ember:'fire',rock:'club',shade:'shadow',wind:'wind',bolt:'bolt',whelp:'blade',salam:'salam',stardrake:'drake',wyvern:'serpent',elder:'drake',duduri:'club',baeksan:'stalk',mireu:'drake',gaon:'blade',bat:'claw',boss5:'claw',boss10:'club',boss15:'blade',boss20:'blade'};
+const WEAPON={hanbyeol:'hero',sword:'blade',sling:'sling',mage:'staff',archer:'bow',ninja:'dagger',paladin:'great',mugyeol:'general',geumbyeol:'none',grunt:'none',skull:'bow',ogre:'club',shield:'blade',shaman:'staff',wolf:'claw',bear:'claw',fox:'fire',panther:'stalk',hawk:'talon',wolfking:'stalk',ember:'fire',rock:'club',shade:'shadow',wind:'wind',bolt:'bolt',whelp:'small',salam:'salam',stardrake:'drake',wyvern:'serpent',elder:'drake',duduri:'club',baeksan:'stalk',mireu:'drake',gaon:'ghost',bat:'claw',boss5:'claw',boss10:'club',boss15:'blade',boss20:'blade'};
 /* three attack moves per weapon, used in turn: pose = body motion (fx.js atkPose), hit = mark on the target, keys = frames over the attack */
 const MOVES={
   blade:[{pose:'slash',hit:'slash',keys:[[.14,8],[.3,2],[.42,6],[.68,5],[1,9]]},
@@ -61,6 +61,28 @@ MOVES.dagger=[{pose:'thrust',hit:'spark',keys:[[.3,'34,30,0,'],[.6,'48,28,0,T'],
   {pose:'blink',hit:'slash',keys:[[.3,'34,30,0,smoke'],[.55,'46,32,0.7,D'],[1,'42,34,1.2,']]},
   {pose:'shoot',hit:'shuriken',keys:[[.35,'34,22,-0.6,'],[1,'48,26,0,T']]}];
 MOVES.shadow[0].pose='blink';MOVES.shadow[1].pose='blink';
+/* each sword user fights its own way (the wandering swordsman keeps the plain blade set) */
+Object.assign(MOVES,{
+  /* Hanbyeol: a quick down-and-up double cut, a charging thrust, a leaping cleave */
+  hero:[{pose:'slash',hit:'slash',keys:[[.2,'30,14,-1.9,'],[.4,'45,30,0.6,D'],[.6,'34,34,2.4,'],[.85,'44,22,-0.9,U'],[1,'40,30,-0.8,']]},
+    {pose:'lunge',hit:'spark',keys:[[.3,'30,30,0,'],[.55,'48,28,0,T'],[1,'42,32,-0.5,']]},
+    {pose:'leap',hit:'slash',keys:[[.25,'36,36,1.0,'],[.6,'40,12,-1.6,'],[.8,'46,34,1.2,A+G'],[1,'42,34,0.9,']]}],
+  /* the paladin's great sword: an overhead cleave that cracks the ground, a wide sweep, a heavy thrust */
+  great:[{pose:'smash',hit:'ring',keys:[[.4,'34,10,-1.7,'],[.6,'46,34,1.3,A+G'],[1,'44,36,1.3,']]},
+    {pose:'slash',hit:'slash',keys:[[.3,'28,30,2.8,'],[.55,'48,30,0.1,H'],[1,'42,32,0.5,']]},
+    {pose:'thrust',hit:'spark',keys:[[.3,'32,30,0,'],[.5,'48,30,0,T'],[1,'40,32,-0.6,']]}],
+  /* General Mugyeol: a three-cut combo, a lunging thrust with a sweep, a ground-cracking smash */
+  general:[{pose:'slash',hit:'slash',keys:[[.15,'34,16,-1.6,'],[.3,'46,32,0.9,D'],[.45,'36,34,2.6,'],[.6,'46,22,-0.6,U'],[.8,'48,28,0,H'],[1,'40,30,-0.8,']]},
+    {pose:'lunge',hit:'spark',keys:[[.35,'30,30,0,'],[.6,'50,28,0,T+H'],[1,'42,32,-0.6,']]},
+    {pose:'smash',hit:'ring',keys:[[.4,'36,12,-1.5,'],[.6,'46,34,1.2,A+G'],[1,'42,34,1,']]}],
+  /* General Gaon, the ghost: vanishes in smoke and cuts, a rising-then-falling double cut, a thrust out of smoke */
+  ghost:[{pose:'blink',hit:'slash',keys:[[.3,'34,30,0,smoke'],[.55,'46,32,0.8,D'],[1,'42,34,1.2,']]},
+    {pose:'slash',hit:'slash',keys:[[.3,'40,38,1.25,'],[.5,'45,26,-0.4,U'],[.7,'34,20,-2.2,'],[.9,'46,34,0.8,D'],[1,'42,32,0.6,']]},
+    {pose:'thrust',hit:'spark',keys:[[.3,'32,30,0,smoke'],[.55,'48,28,0,T'],[1,'42,32,-0.6,']]}],
+  /* the little dragon: a hopping chop, a poke, a sideways swing */
+  small:[{pose:'leap',hit:'slash',keys:[[.3,'36,36,0.8,'],[.6,'44,20,-1.0,'],[.85,'46,34,1.1,D'],[1,'42,34,0.9,']]},
+    {pose:'thrust',hit:'spark',keys:[[.3,'34,30,0,'],[.6,'46,28,0,T'],[1,'40,32,-0.6,']]},
+    {pose:'slash',hit:'slash',keys:[[.3,'30,30,2.6,'],[.55,'46,30,0.2,H'],[1,'42,32,0.5,']]}]});
 /* the move for the n-th attack (n counts from 1) and its frame at point k */
 function moveOf(id,n){const mv=MOVES[WEAPON[id]||'blade']||MOVES.blade;return mv[Math.max(0,(n||1)-1)%mv.length];}
 function moveFrame(id,n,k){const m=moveOf(id,n);for(const q of m.keys)if(k<=q[0])return q[1];return m.keys[m.keys.length-1][1];}

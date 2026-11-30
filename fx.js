@@ -97,6 +97,23 @@ function drawFx(cx,cs,W,f){
     cx.globalAlpha=.5*(1-p);cx.fillStyle=g;dot(x,y,r*e);cx.globalAlpha=1-p;cx.lineWidth=cs*.12*(1-p)+1.5;cx.beginPath();cx.arc(x,y,Math.max(.1,r*e),0,7);cx.stroke();
     cx.fillStyle=c;for(let i=0;i<12;i++){const a=i*PI/6+f.x;dot(x+Math.cos(a)*(r*e+cs*.06),y+Math.sin(a)*(r*e+cs*.06)-p*cs*.15,cs*.05*(1-p));}
     cx.strokeStyle='rgba(27,23,48,.5)';cx.lineWidth=1.5;for(let i=0;i<6;i++){const a=i*PI/3+f.y;L(x,y,x+Math.cos(a)*r*.55*e,y+Math.sin(a)*r*.55*e);}break;}
+  /* boss slam: ground flash, cracks, two flattened shock rings, dust and flying rocks */
+  case 'slam':{const r=f.r*cs,e=1-Math.pow(1-p,2.2),sq=.5,sd=f.sd||0;
+    let g=cx.createRadialGradient(x,y,0,x,y,Math.max(1,r*1.1));g.addColorStop(0,'rgba(255,240,210,'+(.85*(1-p))+')');g.addColorStop(.5,'rgba(255,120,90,'+(.45*(1-p))+')');g.addColorStop(1,'rgba(255,80,60,0)');
+    cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,r*1.1,r*1.1*sq,0,0,7);cx.fill();
+    cx.strokeStyle='rgba(30,12,16,'+(.8*(1-p*.6))+')';cx.lineWidth=Math.max(1.5,cs*.04);
+    for(let i=0;i<8;i++){const a=i*PI/4+sd,L0=r*(.55+.35*((i*37+Math.floor(sd*10))%7)/7)*Math.min(1,p*4);cx.beginPath();cx.moveTo(x,y);
+      for(let j=1;j<=4;j++){const ja=a+(((i*13+j*7+Math.floor(sd*10))%5)-2)*.18;cx.lineTo(x+Math.cos(ja)*L0*j/4,y+Math.sin(ja)*L0*j/4*sq);}cx.stroke();}
+    for(const [k,w] of [[1,.14],[.7,.08]]){const rr=Math.max(.1,r*1.25*Math.min(1,e/k));cx.globalAlpha=Math.max(0,1-p/k);cx.strokeStyle=c;cx.lineWidth=cs*w*(1-p)+1.5;cx.beginPath();cx.ellipse(x,y,rr,rr*sq,0,0,7);cx.stroke();
+      cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(x,y,rr*.97,rr*.97*sq,0,0,7);cx.stroke();}
+    cx.globalAlpha=.55*(1-p);cx.fillStyle='#c8b08a';for(let i=0;i<10;i++){const a=i*PI/5+sd,rr=r*1.1*e;dot(x+Math.cos(a)*rr,y+Math.sin(a)*rr*sq-p*cs*.12,cs*(.09+.05*(i%3))*(.6+p));}
+    cx.globalAlpha=1-p;cx.fillStyle='#5a4a40';for(let i=0;i<9;i++){const a=i*PI*2/9+sd,v=r*(.6+.4*(i%3)/2);dot(x+Math.cos(a)*v*p,y+Math.sin(a)*v*p*sq-Math.sin(p*PI)*cs*(.5+.25*(i%2)),cs*.045);}
+    break;}
+  /* warning before a boss slam: a red danger zone filling up under the target */
+  case 'warn':{const r=f.r*cs,sq=.5,pulse=.5+.5*Math.sin(performance.now()/60);
+    cx.globalAlpha=.18+.3*p;cx.fillStyle='#dc283c';cx.beginPath();cx.ellipse(x,y,Math.max(.1,r*p),Math.max(.1,r*p*sq),0,0,7);cx.fill();
+    cx.globalAlpha=.55+.45*pulse;cx.strokeStyle='#ff3a50';cx.lineWidth=2.5;cx.setLineDash([cs*.12,cs*.08]);cx.beginPath();cx.ellipse(x,y,r,r*sq,0,0,7);cx.stroke();cx.setLineDash([]);
+    break;}
   case 'boom':{const r=f.r*cs,e=1-Math.pow(1-p,3),g=cx.createRadialGradient(x,y,0,x,y,Math.max(1,r*e));g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffe9a8');g.addColorStop(.7,c);g.addColorStop(1,'rgba(0,0,0,0)');
     cx.globalAlpha=1-p;cx.fillStyle=g;dot(x,y,r*e);cx.fillStyle=c;for(let i=0;i<14;i++){const a=i*2.4,d=r*e*(1+.25*((i*7)%4)/4);dot(x+Math.cos(a)*d,y+Math.sin(a)*d-Math.sin(p*PI)*cs*.3,cs*.07*(1-p));}
     cx.lineWidth=3;cx.beginPath();cx.arc(x,y,Math.max(.1,r*e),0,7);cx.stroke();break;}
