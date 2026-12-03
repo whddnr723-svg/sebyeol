@@ -9,7 +9,9 @@ function L(ko,en){return LANG==='en'?en:ko;}
 /* short race and class labels for the narrow chips and shop cards */
 const SHORTN={human:'Sun',beast:'Moon',spirit:'Dawn',gold:'Gold',star:'Star',war:'War',arc:'Archer',mag:'Mage',asn:'Assn'};
 function shortN(k){return LANG==='en'&&SHORTN[k]?SHORTN[k]:(RACE[k]||CLS[k]).n;}
-function setLang(l){try{localStorage.setItem('sebyeol-lang',l);}catch(e){}location.reload();}
+function setLang(l){try{localStorage.setItem('sebyeol-lang',l);}catch(e){}
+  /* a ?lang= in the address wins over the saved choice, so rewrite it before reloading */
+  try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);location.replace(u.toString());return;}}catch(e){}location.reload();}
 const I18N={
 /* races, classes, synergies */
 "해별":"Sunstar","달별":"Moonstar","샛별":"Dawnstar","가신":"Retainers","금별":"Goldstar",
@@ -190,7 +192,7 @@ const I18N={
 "난이도를 고르세요":"Choose a difficulty","처음 해 보는 분께 맞아요.":"Good for your first run.","조합과 전술을 맞춰야 깰 수 있어요.":"You'll need the right synergies and tactics.",
 "돈 관리, 자리, 적 대응까지 다 맞아야 해요.":"Gold, positioning and counters all have to be right.",
 "전술을 하나 고르세요":"Choose a tactic","고른 전술은 이번 판이 끝날 때까지 이어져요.":"Your tactic lasts until the end of this run.",
-"한별전 규칙":"How to play","유닛과 스킬":"Units and skills","유닛마다 고유 스킬이 있어요. 체력 아래 파란 막대가 차면 스킬을 써요. 별이 오르면 스킬도 강해져요.":
+"한별전 규칙":"How to play","눌러서 시작":"Tap to start","유닛과 스킬":"Units and skills","유닛마다 고유 스킬이 있어요. 체력 아래 파란 막대가 차면 스킬을 써요. 별이 오르면 스킬도 강해져요.":
   "Every unit has its own skill. It casts when the blue bar under its HP fills. More stars, stronger skill.",
 "닫기":"Close","조합과 자리":"Synergies and rows","한별과 장군":"Hanbyeol and the generals","종족마다 다른 싸움":"How each folk fights","다시 하기":"Play again",
 "사기":"Buy",": 아래 상점에서 유닛을 눌러 사요. 산 유닛은 대기석(맨 아랫줄)에 들어와요.":": Tap a unit in the shop below. It goes to your bench (the bottom row).",
@@ -202,7 +204,7 @@ const I18N={
   ": At rounds 10, 20, 30, 40 and 45, one of Goldstar's generals appears, corrupted. Win and they are freed and join the shop. Lose and you fight them again until you win.",
 "조합":"Synergies",": 종족(해별의 백성, 달별의 무리, 샛별의 물족)은 서로 다른 유닛 3종, 6종, 직업과 금별의 가신은 2종, 4종을 모으면 특수 능력이 생겨요. 위쪽 칩을 누르면 어떤 능력인지 나와요. 조합이 켜진 유닛은 금색 테두리가 생겨요.":
   ": Field 3 or 6 different units of a race (Sunstar, Moonstar, Dawnstar), or 2 or 4 of a class or of Goldstar's Retainers, to unlock bonuses. Tap the chips at the top to see them. Units with an active synergy get a gold outline.",
-"전투":"Battle",": 전투 시작을 누르면 알아서 싸워요. 45초 안에 적을 다 잡으면 이겨요.":": Press Fight! and they battle on their own. Defeat every enemy within 45 seconds to win.",
+"전투":"Battle",": 전투 시작을 누르면 알아서 싸워요. 60초 안에 적을 다 잡으면 이겨요.":": Press Fight! and they battle on their own. Defeat every enemy within 60 seconds to win.",
 "돈":"Gold",": 라운드마다 2골드에, 가진 돈 10골드마다 이자 1골드(최대 3), 연승·연패 보너스가 붙어요.":": 2 gold each round, plus 1 interest per 10 gold you hold (max 3), plus win and loss streak bonuses.",
 "팔기":"Sell",": 유닛을 상점 쪽으로 끌어다 놓거나, 유닛을 누른 뒤 판매를 눌러요.":": Drag a unit onto the shop, or tap it and press Sell.",
 "자리":"Rows",": 앞줄(방어선 쪽)은 받는 피해가 줄고, 뒷줄은 공격력이 올라요.":": The front row (by the barricade) takes less damage; the back row deals more.",
