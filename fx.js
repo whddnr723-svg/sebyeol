@@ -25,20 +25,39 @@ function atkPose(o,R,cs){
   default:return [dx*s*cs*.3,dy*s*cs*.3,0,1,1];}
 }
 
-/* ---------- status marks drawn on a unit: stun stars, slow frost, frenzy ---------- */
+/* ---------- status marks drawn on a unit. Each uses a small frame of the painted effect sheets (additive light);
+   the code-drawn mark below it is only a fallback while that sheet is still loading ---------- */
 function drawStatus(cx,cs,x,y,R,o,t){
-  const now=performance.now()/1000;
-  if(o.stun>t)for(let i=0;i<3;i++){const a=now*5+i*2.1,sx=x+Math.cos(a)*R*.6,sy=y-R*1.2+Math.sin(a)*R*.16;
+  const now=performance.now()/1000,fl=k=>Math.floor(now*k)%2,fade=u=>Math.min(1,(u-t)/.3);
+  /* stun: golden sparks crackling over the head */
+  if(o.stun>t){if(fxSheet('b')){drawFxCell(cx,'b',4,4,fl(6)?3:1,1,x,y-R*1.5,R*1.5,0,1);drawFxCell(cx,'b',4,4,fl(5)?1:3,3,x,y-R*1.45,R*1.5,0,.8);}
+    else for(let i=0;i<3;i++){const a=now*5+i*2.1,sx=x+Math.cos(a)*R*.6,sy=y-R*1.2+Math.sin(a)*R*.16;
     cx.beginPath();for(let j=0;j<8;j++){const r=j%2?cs*.035:cs*.085,b=j*Math.PI/4+now*3;cx.lineTo(sx+Math.cos(b)*r,sy+Math.sin(b)*r);}
-    cx.closePath();cx.fillStyle='#ffe566';cx.fill();cx.strokeStyle='#1b1730';cx.lineWidth=1;cx.stroke();}
-  if(o.poisonU>t){cx.fillStyle='#7be36a';for(let i=0;i<3;i++){const q=(now*1.2+i*.33)%1;cx.globalAlpha=1-q;cx.beginPath();cx.arc(x+(i-1)*R*.4,y-R*.3-q*R*.9,cs*.04*(1+q),0,7);cx.fill();}cx.globalAlpha=1;}
-  if(o.vulnU>t){const vy=y-R*1.5,s=cs*.1;cx.strokeStyle='#9fe3ff';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-s,vy-s);cx.lineTo(x+s,vy-s);cx.lineTo(x+s,vy+s*.3);cx.lineTo(x,vy+s*1.2);cx.lineTo(x-s,vy+s*.3);cx.closePath();cx.stroke();cx.beginPath();cx.moveTo(x,vy-s);cx.lineTo(x-s*.3,vy);cx.lineTo(x+s*.2,vy+s*.3);cx.lineTo(x,vy+s*1.2);cx.stroke();}
-  if(o.bleedU>t){cx.fillStyle='#ff4d6a';for(let i=0;i<3;i++){const q=(now*1.6+i*.33)%1;cx.globalAlpha=1-q;cx.beginPath();cx.arc(x+(i-1)*R*.35,y-R*.2+q*R*.9,cs*.035,0,7);cx.fill();}cx.globalAlpha=1;}
-  if(o.weakU>t){const ey=y-R*1.5,s=cs*.11;cx.fillStyle='#b05cff';cx.beginPath();cx.ellipse(x,ey,s*1.4,s*.8,0,0,7);cx.fill();cx.fillStyle='#1b1730';cx.beginPath();cx.arc(x,ey,s*.4,0,7);cx.fill();
-    cx.fillStyle='#6fe08a';for(let i=0;i<3;i++){cx.beginPath();cx.arc(x+(i-1)*s,ey+s*(1+((now*2+i*.3)%1)*1.5),cs*.025,0,7);cx.fill();}}
-  if(o.slowU>t){cx.beginPath();cx.ellipse(x,y+R*.8,R*.85,R*.3,0,0,7);cx.strokeStyle='#9fe3ff';cx.lineWidth=2;cx.setLineDash([4,4]);cx.lineDashOffset=-now*20;cx.stroke();cx.setLineDash([]);}
-  if(o.burnU>t)for(let i=0;i<2;i++){const fx=x+(i?.3:-.3)*R,fy=y-R*.2,h=R*(.5+.2*Math.sin(now*12+i*2));cx.beginPath();cx.moveTo(fx-R*.14,fy);cx.quadraticCurveTo(fx,fy-h,fx+R*.14,fy);cx.closePath();cx.fillStyle=i?'#ffd24a':'#ff7a2f';cx.fill();}
-  if(o.frenzy>t)for(const k of [-1,1])for(let i=0;i<2;i++){const yy=y-((now*2.5+i*.5)%1)*R*1.2+R*.5;cx.beginPath();cx.moveTo(x+k*R*(.9+i*.15),yy);cx.lineTo(x+k*R*(.9+i*.15),yy-R*.3);cx.strokeStyle='#ff7d6b';cx.lineWidth=2;cx.stroke();}
+    cx.closePath();cx.fillStyle='#ffe566';cx.fill();cx.strokeStyle='#1b1730';cx.lineWidth=1;cx.stroke();}}
+  /* poison: green wisps rising from the body */
+  if(o.poisonU>t){if(fxSheet('a')){const q=(now*.9)%1;drawFxCell(cx,'a',4,4,fl(4)?3:1,3,x,y-R*(.45+q*.3),R*1.9,0,fade(o.poisonU)*(1-q*.4));}
+    else{cx.fillStyle='#7be36a';for(let i=0;i<3;i++){const q=(now*1.2+i*.33)%1;cx.globalAlpha=1-q;cx.beginPath();cx.arc(x+(i-1)*R*.4,y-R*.3-q*R*.9,cs*.04*(1+q),0,7);cx.fill();}cx.globalAlpha=1;}}
+  /* armour broken: blue shards bursting over the head */
+  if(o.vulnU>t){if(fxSheet('e'))drawFxCell(cx,'e',4,4,fl(4)?1:3,3,x,y-R*1.5,R*1.4,0,.95*fade(o.vulnU));
+    else{const vy=y-R*1.5,s=cs*.1;cx.strokeStyle='#9fe3ff';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-s,vy-s);cx.lineTo(x+s,vy-s);cx.lineTo(x+s,vy+s*.3);cx.lineTo(x,vy+s*1.2);cx.lineTo(x-s,vy+s*.3);cx.closePath();cx.stroke();}}
+  /* bleeding: red claw marks with drips on the body */
+  if(o.bleedU>t){if(fxSheet('g'))drawFxCell(cx,'g',4,4,fl(3)?3:1,1,x,y-R*.45,R*1.7,0,fade(o.bleedU));
+    else{cx.fillStyle='#ff4d6a';for(let i=0;i<3;i++){const q=(now*1.6+i*.33)%1;cx.globalAlpha=1-q;cx.beginPath();cx.arc(x+(i-1)*R*.35,y-R*.2+q*R*.9,cs*.035,0,7);cx.fill();}cx.globalAlpha=1;}}
+  /* curse (weakened): a purple cloud hanging over the head */
+  if(o.weakU>t){if(fxSheet('e'))drawFxCell(cx,'e',4,4,fl(3)?3:1,2,x,y-R*1.55,R*1.6,0,fade(o.weakU));
+    else{const ey=y-R*1.5,s=cs*.11;cx.fillStyle='#b05cff';cx.beginPath();cx.ellipse(x,ey,s*1.4,s*.8,0,0,7);cx.fill();}}
+  /* slowed: frost spreading on the ground at the feet, a snowflake glint on the body */
+  if(o.slowU>t){if(fxSheet('b')){const f=fade(o.slowU);drawFxCell(cx,'b',4,4,3,0,x,y+R*.7,R*2.3,0,.9*f);drawFxCell(cx,'b',4,4,1,0,x+R*.35,y-R*.55,R*1.2,now*.6,.9*f);}
+    else{cx.beginPath();cx.ellipse(x,y+R*.8,R*.85,R*.3,0,0,7);cx.strokeStyle='#9fe3ff';cx.lineWidth=2;cx.setLineDash([4,4]);cx.lineDashOffset=-now*20;cx.stroke();cx.setLineDash([]);}}
+  /* burning: painted flames (fx_d bottom row - the small fire licks the body, the fire ring glows at the feet);
+     the code-drawn flame is only a fallback while the sheet loads */
+  if(o.burnU>t){const left=o.burnU-t,fa=Math.min(1,left/.4);
+    if(fxSheet('d')){drawFxCell(cx,'d',4,4,1,3,x,y+R*.55,R*2.1,0,.55*fa);
+      for(let i=0;i<2;i++){const k=1+.12*Math.sin(now*11+i*2.3);drawFxCell(cx,'d',4,4,0,3,x+(i?.32:-.3)*R,y-R*(.15+i*.35),R*(2.6-i*.5)*k,i?.25:-.15,.95*fa);}}
+    else for(let i=0;i<2;i++){const fx=x+(i?.3:-.3)*R,fy=y-R*.2,h=R*(.5+.2*Math.sin(now*12+i*2));cx.beginPath();cx.moveTo(fx-R*.14,fy);cx.quadraticCurveTo(fx,fy-h,fx+R*.14,fy);cx.closePath();cx.fillStyle=i?'#ffd24a':'#ff7a2f';cx.fill();}}
+  /* frenzy: a red fire aura around the feet */
+  if(o.frenzy>t&&fxSheet('g'))drawFxCell(cx,'g',4,4,fl(5)?3:1,2,x,y+R*.25,R*2.3,0,.75*fade(o.frenzy));
+  else if(o.frenzy>t)for(const k of [-1,1])for(let i=0;i<2;i++){const yy=y-((now*2.5+i*.5)%1)*R*1.2+R*.5;cx.beginPath();cx.moveTo(x+k*R*(.9+i*.15),yy);cx.lineTo(x+k*R*(.9+i*.15),yy-R*.3);cx.strokeStyle='#ff7d6b';cx.lineWidth=2;cx.stroke();}
 }
 
 /* ---------- burning ground ---------- */
