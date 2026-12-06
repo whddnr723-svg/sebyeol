@@ -72,6 +72,7 @@ button:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,226,16
 
 /* toasts and story boxes */
 #toast{background:rgba(28,15,12,.94);border-color:var(--gold)}
+#toast.top{top:13%;font-size:15px;padding:5px 14px;background:rgba(28,15,12,.8)}#toast.top small{font-size:11px;margin-top:2px}
 .sbox{background:linear-gradient(180deg,#2c1814,#1a0e0b);border-color:var(--gold)}
 #sceneFace{background:#2a1714;border-color:#5a3f22}
 #scene.nar .stx p{color:#e6d9bd}
