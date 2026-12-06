@@ -48,7 +48,7 @@ const I18N={
 "안개 이무기":"Mist Serpent","해별의 무사":"Sun Knight","새벽 용":"Dawn Dragon","달빛 늑대":"Moon Wolf",
 "장군 무결":"General Mugyeol","장군 두두리":"General Duduri","장군 백산":"General Baeksan","장군 미르":"General Mireu","장군 가온":"General Gaon","한별":"Hanbyeol",
 /* skills */
-"회전 베기":"Spin Slash","주변 적을 모두 벰 (2배)":"Slashes all nearby enemies (2x)","범위가 넓어지고 2.3배":"Wider, 2.3x","범위가 더 넓어지고 2.7배":"Even wider, 2.7x",
+"세 번 베기":"Triple Cut","주변 적을 세 번 베고(합 2배) 느리게 함":"Cuts nearby enemies three times (2x in all) and slows them","범위가 넓어지고 합 2.3배":"Wider, 2.3x in all","범위가 더 넓어지고 합 2.7배":"Even wider, 2.7x in all",
 "물어뜯기":"Maul","3배 피해와 출혈, 3초간 공격이 빨라짐":"3x damage and bleeding, attacks faster for 3s","3배 피해와 출혈, 4초간 빨라짐":"3x damage and bleeding, faster for 4s","3배 피해와 출혈, 5초간 빨라짐":"3x damage and bleeding, faster for 5s",
 "바위 던지기":"Rock Throw","2.5배 피해와 1초 기절":"2.5x damage and a 1s stun","2.5배 피해와 1.5초 기절":"2.5x damage and a 1.5s stun","2.5배 피해와 2초 기절":"2.5x damage and a 2s stun",
 "불바다":"Sea of Fire","3초 동안 타는 불 장판을 깜":"Leaves burning ground for 3s","불 장판이 넓어짐":"Wider fire","파란 불, 장판이 더 넓어짐":"Blue fire, even wider",
@@ -71,7 +71,7 @@ const I18N={
 "용의 숨결":"Dragon's Breath","모든 적을 불태움 (2.2배와 화상)":"Burns every enemy (2.2x and burn)","모든 적에게 2.7배와 화상":"2.7x and burn to every enemy","모든 적에게 3.5배와 화상":"3.5x and burn to every enemy",
 "화염 폭풍":"Firestorm","세 곳에 불덩이가 떨어짐. 쓰러져도 한 번 되살아남":"Fireballs fall in three places. Revives once","불덩이가 강해짐":"Stronger fireballs","불덩이가 더 강해짐":"Even stronger fireballs",
 "달의 포효":"Moon Howl","모든 아군의 공격이 4초간 빨라지고, 3배로 물어뜯음":"All allies attack faster for 4s, and it bites for 3x","5초간 빨라지고 3.6배":"Faster for 5s, 3.6x","6초간 빨라지고 4.5배":"Faster for 6s, 4.5x",
-"별빛 베기":"Starlight Slash","주변 적을 2배로 벰. 장군을 풀어 줄 때마다 범위가 넓어지고 강해짐":"Slashes nearby enemies for 2x. Grows wider and stronger with each freed general","같음":"Same",
+"별빛 베기":"Starlight Slash","주변 적을 2배로 베고, 벤 적 하나마다 보호막을 얻음. 장군을 풀어 줄 때마다 범위가 넓어짐":"Slashes nearby enemies for 2x and gains a shield for each one hit. Grows wider with each freed general","같음":"Same",
 "일섬":"Flash Cut","앞에 한 줄로 선 적을 모두 3배로 벰":"Cuts every enemy in the line ahead for 3x","3.6배":"3.6x","4.5배":"4.5x",
 "도깨비 방망이":"Goblin Club","적 3명을 내리쳐 2배 피해와 1초 기절":"Smashes 3 enemies: 2x damage and a 1s stun",
 "흰 범의 도약":"White Tiger Leap","체력이 가장 낮은 적에게 뛰어들어 4배 피해":"Leaps at the weakest enemy for 4x","5배":"5x","6.5배":"6.5x",

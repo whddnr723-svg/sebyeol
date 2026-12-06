@@ -30,11 +30,12 @@ const SFX=(()=>{let ac=null,master=null,muted=false;const last={};
   const notes=(a,t,fs,step,dur,type,vol)=>fs.forEach((f,i)=>tone(a,t+i*step,f,0,dur,type,vol));
   const boom=(a,t,big)=>{nz(a,t,.4+.2*big,'lowpass',1400,120,.7,.5);tone(a,t,110-30*big,35,.35+.15*big,'sine',.3+.1*big);nz(a,t+.05,.25,'bandpass',3000,800,1,.12);};
   const SOUNDS={
-    hit:(a,t)=>{if(Math.random()<.35)smp(a,t,'clink',.22);nz(a,t,.07,'bandpass',j(1300,.3),600,1.2,.3);tone(a,t,j(170,.2),60,.1,'sine',.2);},
+    hit:(a,t)=>{nz(a,t,.07,'bandpass',j(1300,.3),600,1.2,.3);tone(a,t,j(170,.2),60,.1,'sine',.2);},
     slash:(a,t)=>{if(smp(a,t,['swing1','swing2','swing3'],.5))return;nz(a,t,.14,'bandpass',1500,j(5200,.2),2.2,.22);tone(a,t+.02,2400,1500,.08,'triangle',.04);},
     bite:(a,t)=>{if(smp(a,t,['bite1','bite2','bite3'],.55))return;nz(a,t,.05,'bandpass',900,500,1,.3);nz(a,t+.06,.06,'bandpass',700,400,1,.28);tone(a,t,j(130,.2),80,.14,'sawtooth',.08);},
-    shot:(a,t)=>{tone(a,t,j(300,.15),180,.12,'triangle',.14);nz(a,t,.1,'highpass',2500,6000,.8,.09);tone(a,t+.03,900,500,.06,'sine',.05);},
-    magic:(a,t)=>{notes(a,t,[880,1175,1480],.045,.25,'sine',.07);tone(a,t,660,1320,.2,'sine',.05);},
+    shot:(a,t)=>{if(smp(a,t,['swing2','swing3'],.3,1.3))return;tone(a,t,j(300,.15),180,.12,'triangle',.12);nz(a,t,.1,'highpass',2500,6000,.8,.09);},
+    /* a mage's basic shot: a soft airy whoosh, no ringing notes (it plays constantly) */
+    magic:(a,t)=>{nz(a,t,.16,'bandpass',900,2600,1.5,.1,.03);tone(a,t,300,520,.14,'sine',.035);},
     hex:(a,t)=>{tone(a,t,200,110,.3,'sawtooth',.05);tone(a,t,233,120,.3,'sine',.06);nz(a,t,.25,'lowpass',900,200,.8,.06);},
     boom:(a,t)=>boom(a,t,0),
     slam:(a,t)=>{smp(a,t,['ogre','ogre2'],.6,.8);boom(a,t,1);nz(a,t+.1,.3,'bandpass',500,150,1,.25);},
@@ -44,7 +45,7 @@ const SFX=(()=>{let ac=null,master=null,muted=false;const last={};
     thud:(a,t)=>{tone(a,t,90,40,.25,'sine',.35);nz(a,t,.15,'lowpass',900,200,.7,.35);},
     fire:(a,t)=>{nz(a,t,.5,'bandpass',400,1800,.8,.28,.08);nz(a,t+.05,.45,'lowpass',2500,400,.6,.2);tone(a,t,180,90,.4,'sawtooth',.04);},
     dive:(a,t)=>{smp(a,t+.26,'swing1',.6,.7);tone(a,t,1800,300,.3,'sawtooth',.06);nz(a,t,.3,'bandpass',3000,800,2,.12);nz(a,t+.28,.08,'bandpass',1500,500,1,.28);},
-    ice:(a,t)=>{smp(a,t,'magic',.4,1.25);notes(a,t,[2093,1760,2637,2349],.04,.4,'sine',.06);nz(a,t+.05,.25,'highpass',5000,9000,.8,.12);},
+    ice:(a,t)=>{smp(a,t,'magic',.4,1.25);nz(a,t+.05,.3,'highpass',4000,8000,.8,.14);nz(a,t+.2,.12,'bandpass',2500,1200,2,.12);},
     earth:(a,t)=>{smp(a,t,'giant',.5,.8);tone(a,t,70,30,.45,'sine',.4);nz(a,t,.35,'lowpass',700,100,.6,.4);nz(a,t+.1,.3,'bandpass',500,200,1,.2);},
     windy:(a,t)=>{nz(a,t,.6,'bandpass',500,2200,3,.22,.15);nz(a,t+.2,.5,'bandpass',2200,600,3,.18);},
     roar:(a,t)=>{if(smp(a,t,'roar',.75,.85))return;tone(a,t,90,60,.6,'sawtooth',.14);tone(a,t,135,85,.6,'sawtooth',.1);nz(a,t,.5,'lowpass',900,300,.8,.3);},
@@ -61,14 +62,44 @@ const SFX=(()=>{let ac=null,master=null,muted=false;const last={};
     start:(a,t)=>{smp(a,t,'blade2',.5);tone(a,t,110,55,.25,'sine',.35);nz(a,t,.12,'bandpass',300,200,1,.2);tone(a,t+.18,110,55,.25,'sine',.3);},
     win:(a,t)=>{notes(a,t,[523,659,784,1047],.09,.3,'triangle',.13);},
     lose:(a,t)=>{notes(a,t,[392,330,262],.14,.35,'triangle',.12);},
+    /* battle beat: buk (big low drum), the two sides of a janggu (low thump, sharp high tap) */
+    buk:(a,t)=>{tone(a,t,95,48,.22,'sine',.5);nz(a,t,.05,'lowpass',500,150,.8,.22);},
+    kung:(a,t)=>{tone(a,t,150,80,.14,'sine',.3);nz(a,t,.04,'lowpass',700,250,.8,.14);},
+    deok:(a,t)=>{nz(a,t,.045,'bandpass',2600,1700,3,.2);tone(a,t,520,380,.04,'triangle',.07);},
     click:(a,t)=>{if(smp(a,t,'ui',.3))return;tone(a,t,1800,1200,.03,'square',.03);},
     tick:(a,t)=>{tone(a,t,1500,0,.05,'square',.04);}};
   /* which sound each skill makes when it is cast */
   const SKILL={sword:'whirl',hanbyeol:'whirl',paladin:'holy',wolf:'maul',wolfking:'howl',sling:'thud',ember:'fire',hawk:'dive',mage:'ice',rock:'earth',wind:'windy',bear:'roar',fox:'heal',archer:'pierce',
     mugyeol:'pierce',bolt:'zap',shade:'vanish',ninja:'vanish',panther:'slash',whelp:'fire',salam:'fire',elder:'fire',phoenix:'fire',stardrake:'meteor',wyvern:'slash',baeksan:'maul',mireu:'windy',gaon:'holy',duduri:'slam',geumbyeol:'holy'};
-  const GAP={hit:.05,slash:.06,bite:.08,shot:.05,magic:.08,hex:.12,boom:.15,slam:.3,click:.04,tick:.3,die:.22};
+  const GAP={buk:.05,kung:.05,deok:.05,hit:.05,slash:.06,bite:.08,shot:.05,magic:.14,hex:.12,boom:.15,slam:.3,click:.04,tick:.3,die:.22};
   function play(name){if(muted||!SOUNDS[name])return;const a=ctx();if(!a||a.state!=='running')return;const t=a.currentTime;if(last[name]&&t-last[name]<(GAP[name]||.12))return;last[name]=t;
     try{SOUNDS[name](a,t);}catch(e){}}
   function setMuted(m){muted=m;try{localStorage.setItem('sebyeol-mute',m?'1':'0');}catch(e){}}
   return {play,setMuted,skill:id=>SKILL[id]||'magic',get muted(){return muted;}};})();
 function sfx(n){SFX.play(n);}
+/* ---------- background music: music/home.mp3 (title and preparing) and music/battle.mp3 (fighting; if it is
+   missing the home tune keeps playing). Each loops, the two cross-fade, and the speaker button mutes them with the
+   sound effects. A missing file just stays silent. Browsers start music only after the first tap. ---------- */
+const MUSIC=(()=>{const T={},VOL={home:.38,battle:.34},FAST=1.4;let want='home',started=false,timer=null,beat=null,step=0;
+  /* a 12-step jangdan-like pattern played over the music while fighting (b = buk, k = low janggu, d = high janggu) */
+  const PAT='b.dk.db.dkdd',STEP=150;
+  /* [start, loop point] in seconds for tracks with a quiet lead-in or tail (measured: home fades in over 3s, silent after 96s) */
+  const CUT={home:[.9,96.2]};
+  const beatOn=on=>{if(on&&!beat&&typeof setInterval==='function'){step=0;beat=setInterval(()=>{if(SFX.muted||!started)return;const c=PAT[step++%PAT.length];if(c==='b')SFX.play('buk');else if(c==='k')SFX.play('kung');else if(c==='d')SFX.play('deok');},STEP);}else if(!on&&beat){clearInterval(beat);beat=null;}};
+  const el=n=>{if(T[n]!==undefined)return T[n];if(typeof Audio==='undefined')return T[n]=null;const a=new Audio('music/'+n+'.mp3?v=1');a.preload='auto';a.volume=0;a.addEventListener('error',()=>{T[n]=null;});
+    /* play only the sounding part: skip the silent lead-in and loop back before the silent tail */
+    const cut=CUT[n];if(cut){a.addEventListener('loadedmetadata',()=>{try{a.currentTime=cut[0];}catch(e){}});a.addEventListener('timeupdate',()=>{if(a.currentTime>=cut[1])a.currentTime=cut[0];});a.addEventListener('ended',()=>{a.currentTime=cut[0];const p=a.play();if(p&&p.catch)p.catch(()=>{});});}else a.loop=true;
+    return T[n]=a;};
+  function tick(){let busy=false;for(const n of ['home','battle']){const a=T[n];if(!a)continue;const on=!SFX.muted&&started&&(n===want||(want==='battle'&&n==='home'&&!T.battle)),goal=on?VOL[n]:0,d=goal-a.volume;
+      if(Math.abs(d)>.01){a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*Math.min(.06,Math.abs(d))));busy=true;}else a.volume=goal;
+      /* no battle track: the home tune itself plays faster during a fight (pitch kept) */
+      if(n==='home'){const rg=want==='battle'&&!T.battle?FAST:1,rd=rg-a.playbackRate;if('preservesPitch' in a)a.preservesPitch=true;if(Math.abs(rd)>.02){a.playbackRate=a.playbackRate+Math.sign(rd)*.02;busy=true;}else a.playbackRate=rg;}
+      if(on&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}if(!on&&a.volume===0&&!a.paused)a.pause();}
+    if(!busy&&timer){clearInterval(timer);timer=null;}}
+  /* only the home tune exists; the fight plays it faster with the drums (add 'battle' here if a battle track is ever added) */
+  T.battle=null;const kick=()=>{el('home');if(!timer&&typeof setInterval==='function')timer=setInterval(tick,40);};
+  if(typeof document!=='undefined'&&document.addEventListener){const first=()=>{started=true;kick();};document.addEventListener('pointerdown',first,{passive:true});document.addEventListener('keydown',first);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const n in T)if(T[n])T[n].pause();}else kick();});}
+  el('home');
+  return {set:n=>{want=n;beatOn(n==='battle');kick();},refresh:kick,state:()=>Object.keys(T).map(n=>T[n]?n+' paused='+T[n].paused+' vol='+T[n].volume.toFixed(2)+' t='+T[n].currentTime.toFixed(1)+' rate='+T[n].playbackRate.toFixed(2):n+' none').join('; ')};})();
+

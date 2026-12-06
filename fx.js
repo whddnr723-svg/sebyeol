@@ -42,11 +42,18 @@ function drawStatus(cx,cs,x,y,R,o,t){
 }
 
 /* ---------- burning ground ---------- */
-function drawZone(cx,cs,z){
+/* bt = the battle clock (B.t); the caller passes it because the battle state is not visible from this file */
+function drawZone(cx,cs,z,front,bt){
   const now=performance.now()/1000,x=z.x*cs,y=z.y*cs,r=z.r*cs;
-  /* painted sea of fire (fx_d row 4): flares up, then flickers between two frames for the whole time, dies down at the end */
-  if(fxSheet('d')&&typeof B!=='undefined'&&B){const life=z.until-B.t,age=3-life,fi=age<.12?0:age<.3?1:life<.5?3:1+Math.floor(now*6)%2,fd=Math.min(1,age/.18)*Math.min(1,life/.5);
-    if(fd>0){cx.save();if(z.c==='#3d8bff')cx.filter='hue-rotate(190deg) saturate(1.2)';drawFxCell(cx,'d',4,4,fi,3,x,y,r*2.6,0,fd);cx.restore();return;}}
+  if(bt==null)bt=z.until-1.5;if(z.from>bt)return;
+  /* painted sea of fire (fx_d row 4): flares up when the fireball lands, flickers between two frames for the whole
+     time and dies down at the end. Drawn twice: on the ground with a scorched patch, and again faintly in front of the units */
+  if(fxSheet('d')){const life=z.until-bt,age=bt-(z.from||z.until-3),fi=age<.12?0:age<.3?1:life<.4?3:1+Math.floor(now*7)%2,fd=Math.min(1,age/.15)*Math.min(1,life/.4);
+    if(fd>0){cx.save();if(z.c==='#3d8bff')cx.filter='hue-rotate(190deg) saturate(1.2)';
+      if(!front){cx.globalAlpha=.45*fd;cx.fillStyle='#120600';cx.beginPath();cx.ellipse(x,y+cs*.1,r*1.05,r*.6,0,0,7);cx.fill();drawFxCell(cx,'d',4,4,fi,3,x,y-r*.15,r*3.3,0,fd);}
+      else drawFxCell(cx,'d',4,4,fi===1?2:fi===2?1:fi,3,x,y+r*.25,r*3.3,0,fd*.3);
+      cx.restore();}return;}
+  if(front)return;
   const g=cx.createRadialGradient(x,y,r*.1,x,y,r);g.addColorStop(0,z.c);g.addColorStop(1,'rgba(0,0,0,0)');
   cx.globalAlpha=.4+.1*Math.sin(now*9);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
   cx.globalAlpha=.9;
@@ -59,7 +66,7 @@ function drawZone(cx,cs,z){
    additive blending so the black disappears and only the light is left; each is loaded when first needed and
    while one is missing the effects below are drawn in code ---------- */
 const FXIMG={},FXREQ={};
-function fxSheet(n){if(!FXREQ[n]&&typeof Image!=='undefined'){FXREQ[n]=1;const im=new Image();im.onload=()=>{FXIMG[n]=im;};im.src='fx_'+n+'.jpg?v=1215a';}return FXIMG[n];}
+function fxSheet(n){if(!FXREQ[n]&&typeof Image!=='undefined'){FXREQ[n]=1;const im=new Image();im.onload=()=>{FXIMG[n]=im;};im.src='fx_'+n+'.jpg?v=1221b';}return FXIMG[n];}
 function drawFxCell(cx,sheet,cols,rows,col,row,x,y,size,rot,alpha,shift){const im=fxSheet(sheet);if(!im)return false;const cw=im.width/cols,ch=im.height/rows;
   cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=alpha;cx.translate(x,y);if(rot)cx.rotate(rot);if(shift)cx.translate(shift,0);cx.drawImage(im,col*cw,row*ch,cw,ch,-size/2,-size/2,size,size);cx.restore();return true;}
 /* which painted row a coloured element uses: [sheet, row] */
@@ -117,7 +124,7 @@ function drawFx(cx,cs,W,f){
     for(let i=0;i<7;i++){const a=i*.9+p*6,rr=s*(.5+.9*p),yy=-p*cs*.8*(.5+.5*((i*3)%4)/4);cx.globalAlpha=fade*(1-p*.6)*.7;cx.fillStyle=i%2?'#6fe08a':c;dot(Math.cos(a)*rr,Math.sin(a)*rr*.5+yy,cs*(.05+.03*(i%3)));}
     cx.globalAlpha=fade;cx.fillStyle='#6fe08a';for(let i=0;i<4;i++)dot((i-1.5)*s*.45,s*.6+p*cs*.35*(1+i%2),cs*.035);break;}
   /* a painted effect cell: f.s = sheet, f.row = which effect, f.size in cells; the four frames play over its life */
-  case 'paint':{drawFxCell(cx,f.s,4,4,Math.min(3,Math.floor(p*4)),f.row,x,y,cs*(f.size||2),f.a||0,fade);break;}
+  case 'paint':{if(f.tint){cx.save();cx.filter=f.tint;}drawFxCell(cx,f.s,4,4,Math.min(3,Math.floor(p*4)),f.row,x,y,cs*(f.size||2),f.a||0,fade);if(f.tint)cx.restore();break;}
   case 'charge':{const q=1-p,r=cs*(.1+.3*p),g=cx.createRadialGradient(x,y,0,x,y,Math.max(1,r*1.6));g.addColorStop(0,'rgba(255,255,255,'+(.9*(1-p*.5))+')');g.addColorStop(.35,c);g.addColorStop(1,'rgba(255,255,255,0)');
     cx.globalAlpha=fade*.9;cx.fillStyle=g;dot(x,y,r*1.6);cx.globalAlpha=fade;cx.strokeStyle='#fff';cx.lineWidth=1.8;
     for(let i=0;i<7;i++){const a=i*2*PI/7+f.x*5,r1=cs*(.55*q+.1),r2=r1+cs*.2*q;L(x+Math.cos(a)*r2,y+Math.sin(a)*r2,x+Math.cos(a)*r1,y+Math.sin(a)*r1);}break;}
@@ -155,6 +162,10 @@ function drawFx(cx,cs,W,f){
   /* mage skill: a big icicle falls with a frosty streak, shatters into shards over a spreading patch of frost */
   case 'ice':{const sq=.5;
     if(p<.5){const q=p/.5,e=q*q,iy=y-cs*2.8*(1-e);
+      /* painted ice spears (fx_c, fifth cell) raining down: the main one on the target, two smaller ones beside it a beat later */
+      if(fxSheet('c')){cx.globalAlpha=.3*q;cx.fillStyle='#0a2a44';cx.beginPath();cx.ellipse(x,y+cs*.05,cs*.34*q+1,cs*.17*q+1,0,0,7);cx.fill();
+        for(const [ox,dl,sz] of [[0,0,1.9],[-.55,.18,1.3],[.5,.3,1.2]]){const qq=Math.max(0,Math.min(1,(q-dl)/(1-dl)));if(qq<=0)continue;const yy=y-cs*3.2*(1-qq*qq)-cs*sz*.28;drawFxCell(cx,'c',4,2,0,1,x+ox*cs,yy,cs*sz,PI/2,1);}
+        break;}
       cx.globalAlpha=.3*q;cx.fillStyle='#0a2a44';cx.beginPath();cx.ellipse(x,y+cs*.05,cs*.3*q+1,cs*.3*q*sq+1,0,0,7);cx.fill();
       let g=cx.createLinearGradient(x,iy-cs*1.4,x,iy-cs*.4);g.addColorStop(0,'rgba(190,235,255,0)');g.addColorStop(1,'rgba(190,235,255,.55)');cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=cs*.14;L(x,iy-cs*1.4,x,iy-cs*.4);
       cx.beginPath();cx.moveTo(x,iy+cs*.2);cx.lineTo(x-cs*.15,iy-cs*.12);cx.lineTo(x-cs*.08,iy-cs*.6);cx.lineTo(x+cs*.08,iy-cs*.6);cx.lineTo(x+cs*.15,iy-cs*.12);cx.closePath();

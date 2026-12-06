@@ -10,11 +10,20 @@ const FIELD_PAL=[
 /* painted battlefield pictures (field_1..5.jpg, one per region), loaded the first time a region is shown; while one
    is missing, or if it fails to load, the scenery below is drawn instead */
 const FIELD_IMG={},FIELD_REQ={};
-function fieldImg(m){if(!FIELD_REQ[m]&&typeof Image!=='undefined'){FIELD_REQ[m]=1;const im=new Image();im.onload=()=>{FIELD_IMG[m]=im;};im.src='field_'+(m+1)+'.jpg?v=1215a';}return FIELD_IMG[m];}
+/* the fight is shown left to right, so the pictures painted for that (field_h1..5.jpg: enemy gate on the right) are
+   used first; until one loads, the older top-down picture is laid on its side as a stand-in */
+const FIELD_HIMG={},FIELD_HREQ={};
+function fieldImgH(m){if(!FIELD_HREQ[m]&&typeof Image!=='undefined'){FIELD_HREQ[m]=1;const im=new Image();im.onload=()=>{FIELD_HIMG[m]=im;};im.src='field_h'+(m+1)+'.jpg?v=2';}return FIELD_HIMG[m];}
+function fieldImg(m){if(!FIELD_REQ[m]&&typeof Image!=='undefined'){FIELD_REQ[m]=1;const im=new Image();im.onload=()=>{FIELD_IMG[m]=im;};im.src='field_'+(m+1)+'.jpg?v=1221b';}return FIELD_IMG[m];}
 function paintField(c,FW,FH,cs,ox,oy,m){
   m=Math.max(0,Math.min(4,m||0));const P=FIELD_PAL[m];
-  const pic=fieldImg(m);
-  if(pic){/* cover the whole canvas, top edge first so the enemy gate stays at the top */
+  const ph=fieldImgH(m),pic=ph?null:fieldImg(m);
+  if(ph||pic){const vg=()=>{c.fillStyle='rgba(8,6,16,.16)';c.fillRect(0,0,FW,FH);const vr=Math.max(FW,FH),g=c.createRadialGradient(FW/2,FH*.5,vr*.3,FW/2,FH*.5,vr*.8);g.addColorStop(0,'rgba('+P.vig+',0)');g.addColorStop(1,'rgba('+P.vig+',.45)');c.fillStyle=g;c.fillRect(0,0,FW,FH);};
+    if(ph){/* cover the canvas, keeping the right edge (the gate) in view and the road at the height of the field's middle */
+      const sc=Math.max(FW/ph.width,FH/ph.height),dw=ph.width*sc,dh=ph.height*sc;c.drawImage(ph,FW-dw,Math.min(0,Math.max(FH-dh,(oy+cs*3.5)-dh/2)),dw,dh);vg();return;}
+    /* stand-in: the top-down picture turned a quarter turn, so its gate (top) points right */
+    {const sc=Math.max(FW/pic.height,FH/pic.width),dw=pic.width*sc,dh=pic.height*sc;c.save();c.translate(FW/2,FH/2);c.rotate(Math.PI/2);c.drawImage(pic,-dw/2,-dh/2,dw,dh);c.restore();vg();return;}}
+  if(false){/* cover the whole canvas, top edge first so the enemy gate stays at the top */
     const sc=Math.max(FW/pic.width,FH/pic.height),dw=pic.width*sc,dh=pic.height*sc;c.drawImage(pic,(FW-dw)/2,0,dw,dh);
     c.fillStyle='rgba(8,6,16,.16)';c.fillRect(0,0,FW,FH);
     const vr=Math.max(FW,FH),g=c.createRadialGradient(FW/2,FH*.5,vr*.3,FW/2,FH*.5,vr*.8);g.addColorStop(0,'rgba('+P.vig+',0)');g.addColorStop(1,'rgba('+P.vig+',.45)');c.fillStyle=g;c.fillRect(0,0,FW,FH);return;}
