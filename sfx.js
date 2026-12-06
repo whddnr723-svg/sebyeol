@@ -91,10 +91,13 @@ const MUSIC=(()=>{const T={},VOL={home:.38,battle:.34},FAST=1.4;let want='home',
     const cut=CUT[n];if(cut){a.addEventListener('loadedmetadata',()=>{try{a.currentTime=cut[0];}catch(e){}});a.addEventListener('timeupdate',()=>{if(a.currentTime>=cut[1])a.currentTime=cut[0];});a.addEventListener('ended',()=>{a.currentTime=cut[0];const p=a.play();if(p&&p.catch)p.catch(()=>{});});}else a.loop=true;
     return T[n]=a;};
   function tick(){let busy=false;for(const n of ['home','battle']){const a=T[n];if(!a)continue;const on=!SFX.muted&&started&&(n===want||(want==='battle'&&n==='home'&&!T.battle)),goal=on?VOL[n]:0,d=goal-a.volume;
-      if(Math.abs(d)>.01){a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*Math.min(.06,Math.abs(d))));busy=true;}else a.volume=goal;
+      /* iPhone Safari ignores a.volume (it always reads 1): if the volume does not move, stop fading and treat it as reached */
+      if(Math.abs(d)>.01){const v0=a.volume;a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*Math.min(.06,Math.abs(d))));if(a.volume!==v0)busy=true;}else a.volume=goal;
+      /* muted: stop at once, whatever the volume reads */
+      if(SFX.muted&&!a.paused){a.pause();continue;}
       /* no battle track: the home tune itself plays faster during a fight (pitch kept) */
       if(n==='home'){const rg=want==='battle'&&!T.battle?FAST:1,rd=rg-a.playbackRate;if('preservesPitch' in a)a.preservesPitch=true;if(Math.abs(rd)>.02){a.playbackRate=a.playbackRate+Math.sign(rd)*.02;busy=true;}else a.playbackRate=rg;}
-      if(on&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}if(!on&&a.volume===0&&!a.paused)a.pause();}
+      if(on&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}if(!on&&!a.paused&&(a.volume===0||a.volume>=.999&&goal===0))a.pause();}
     if(!busy&&timer){clearInterval(timer);timer=null;}}
   /* only the home tune exists; the fight plays it faster with the drums (add 'battle' here if a battle track is ever added) */
   T.battle=null;const kick=()=>{el('home');if(!timer&&typeof setInterval==='function')timer=setInterval(tick,40);};

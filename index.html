@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1206t" charset="utf-8"></script>
-<script src="theme.js?v=1206t" charset="utf-8"></script>
+<script src="style.js?v=1206v" charset="utf-8"></script>
+<script src="theme.js?v=1206v" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -38,6 +38,7 @@
       <div id="track"></div>
       <button id="muteBtn" type="button" aria-label="소리"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button id="helpBtn" type="button" aria-label="규칙">?</button>
+      <button id="exitBtn" type="button" aria-label="나가기" title="저장하고 처음 화면으로"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div id="hudRow">
       <div class="pill" id="sHp"><i class="heart">♥</i><div class="bar"><div id="hpFill"></div></div><b id="vHp">100</b></div>
@@ -62,7 +63,8 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206t" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><h2>난이도를 고르세요</h2>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206v" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
+    <h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
     <button class="tcard" id="d_hell" type="button"><b>지옥</b><span>돈 관리, 자리, 적 대응까지 다 맞아야 해요.</span></button>
@@ -81,19 +83,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1206t" charset="utf-8"></script>
-<script src="field.js?v=1206t" charset="utf-8"></script>
-<script src="pixel.js?v=1206t" charset="utf-8"></script>
-<script src="hero.js?v=1206t" charset="utf-8"></script>
-<script src="people.js?v=1206t" charset="utf-8"></script>
-<script src="beasts.js?v=1206t" charset="utf-8"></script>
-<script src="spirits.js?v=1206t" charset="utf-8"></script>
-<script src="foes.js?v=1206t" charset="utf-8"></script>
-<script src="fx.js?v=1206t" charset="utf-8"></script>
-<script src="skills.js?v=1206t" charset="utf-8"></script>
-<script src="story.js?v=1206t" charset="utf-8"></script>
-<script src="en.js?v=1206t" charset="utf-8"></script>
-<script src="sfx.js?v=1206t" charset="utf-8"></script>
+<script src="data.js?v=1206v" charset="utf-8"></script>
+<script src="field.js?v=1206v" charset="utf-8"></script>
+<script src="pixel.js?v=1206v" charset="utf-8"></script>
+<script src="hero.js?v=1206v" charset="utf-8"></script>
+<script src="people.js?v=1206v" charset="utf-8"></script>
+<script src="beasts.js?v=1206v" charset="utf-8"></script>
+<script src="spirits.js?v=1206v" charset="utf-8"></script>
+<script src="foes.js?v=1206v" charset="utf-8"></script>
+<script src="fx.js?v=1206v" charset="utf-8"></script>
+<script src="skills.js?v=1206v" charset="utf-8"></script>
+<script src="story.js?v=1206v" charset="utf-8"></script>
+<script src="en.js?v=1206v" charset="utf-8"></script>
+<script src="sfx.js?v=1206v" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -105,7 +107,7 @@ function stats(id,star){const d=U[id],b=BASE[d.k],m=d.m||{},c=CM[d.cost],s=SM[st
 function track(name,p){try{if(typeof window.gtag==='function')window.gtag('event',name,p||{});}catch(e){}}
 /* seconds of shopping between rounds; when it runs out the battle starts by itself */
 const PREP=30;
-function newGame(diff){
+function newGame(diff){saveOK=!!diff;
   S={round:1,gold:6,hp:100,level:3,xp:0,streak:0,board:Array(COLS*PROWS).fill(null),bench:Array(BENCH).fill(null),shop:[],locked:false,phase:'prep',sel:null,speed:1,tac:[],pick:null,bag:[],selItem:null,gens:[],diff:diff||(S&&S.diff)||'hard'};
   S.board[10]={uid:uid++,id:'hanbyeol',star:1};
   rollShop(); B=null; S.prepT=PREP; $('over').hidden=true;$('diff').hidden=true; ui();
@@ -249,7 +251,9 @@ function step(dt){if(!B)return;if(B.hs>0){B.hs-=dt;return;}B.t+=dt;
   /* bodies push each other apart by their drawn size, so pictures do not pile up (a big ogre or boss needs more room) */
   const SZ=e=>e.sz!=null?e.sz:(e.sz=Math.min(1.7,(typeof IMG_SCALE!=='undefined'&&IMG_SCALE[String(e.spr||'').split(':')[0]])||1)*(e.big?1.15:1));
   for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const a=E[i],b=E[j],d=dist(a,b),m=a.fly!==b.fly?0:.5*(SZ(a)+SZ(b))*(a.side===b.side?1:.9);
-    if(d<m&&d>.001){const p=(m-d)/2/d,dx=(a.x-b.x)*p,dy=(a.y-b.y)*p;a.x+=dx;a.y+=dy;b.x-=dx;b.y-=dy;}}
+    /* eased over a few frames (not all at once), and a unit being moved aside steps with its walk pictures instead of sliding */
+    if(d<m&&d>.001){const p=(m-d)/2/d*Math.min(1,10*dt),dx=(a.x-b.x)*p,dy=(a.y-b.y)*p;a.x+=dx;a.y+=dy;b.x-=dx;b.y-=dy;
+      if(Math.hypot(dx,dy)>.15*dt){if(!(a.atkT>0)&&!(a.castT>0))a.shuf=B.t+.25;if(!(b.atkT>0)&&!(b.castT>0))b.shuf=B.t+.25;}}}
   for(const a of E){a.x=Math.max(.35,Math.min(COLS-.35,a.x));a.y=Math.max(.15,Math.min(ROWS-.35,a.y));}
   for(const a of E){if(a.heal>0)a.heal-=dt;if(a.hp<=0&&a.boom&&!a.dead){a.dead=1;for(const f of N)if(f.hp>0&&dist(a,f)<=1.6)hit({},f,a.max*a.boom);B.fx.push({k:'boom',x:a.x,y:a.y,r:1.6,t:.5,c:a.col});}}
   if(B.met&&B.t>=B.met.next){B.met.next+=B.met.every;let best=null,bn=0;for(const f of N){if(f.hp<=0)continue;const n=N.filter(g=>g.hp>0&&dist(f,g)<=1.6).length;if(n>bn){bn=n;best=f;}}
@@ -279,15 +283,27 @@ function endBattle(win){let dmgTaken=0;
   if(!gate&&S.round===41)playScene('enter4');else if(!gate&&S.round>1&&(S.round-1)%10===0)toast(L(MAPN[reg(S.round)]+'에 들어섰어요','Entering '+MAPN[reg(S.round)]),MAPT[reg(S.round)],3200);
   if(gate)toast(L((GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'흑화된 금별')+'에게 막혔어요  체력 -','Blocked by '+(GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'Darkened Goldstar')+'  HP -')+dmgTaken,L('이기기 전에는 앞으로 갈 수 없어요. 상점에서 전력을 키워 다시 도전하세요.','You can\'t move on until you win. Build up in the shop and try again.'),3500);
   if(freed)playScene('post_'+freed,()=>toast(U[freed].n+L(', 어둠에서 풀려나다',' is freed from the dark'),L('이제 상점에 나와요. 한별도 한 단계 자랐어요.','Now in the shop. Hanbyeol grew stronger too.'),3000));ui();}
-function finish(win,r){S.phase='over';MUSIC.set('home');track(win?'game_win':'game_over',{round:r,difficulty:S.diff,generals:S.gens.length,level:S.level});let best=0;try{best=+localStorage.getItem('sebyeol-best')||0;const v=win?MAXR+1:r;if(v>best)localStorage.setItem('sebyeol-best',v);}catch(e){}
+function finish(win,r){S.phase='over';dropRun();MUSIC.set('home');track(win?'game_win':'game_over',{round:r,difficulty:S.diff,generals:S.gens.length,level:S.level});let best=0;try{best=+localStorage.getItem('sebyeol-best')||0;const v=win?MAXR+1:r;if(v>best)localStorage.setItem('sebyeol-best',v);}catch(e){}
   $('overTitle').textContent=(win?L(MAXR+'라운드를 모두 막아냈어요!','You held all '+MAXR+' rounds!'):L(r+'라운드에서 무너졌어요','Fell at round '+r))+' ('+DIFF[S.diff][0]+')';
   $('overText').textContent=win?L('한별이 금별의 빛을 되찾았어요. 세 별은 잘못을 빌었고, 금별은 용서했어요. 그런데 저승 문 너머에서 더 큰 어둠이 눈을 떴어요. (시즌 2에서 계속)','Hanbyeol took back Goldstar\'s light. The three stars begged forgiveness, and Goldstar forgave them. But beyond the underworld gate, a greater darkness opened its eyes. (To be continued in Season 2)'):L('체력이 0이 됐어요. 돈을 아껴 이자를 받거나, 같은 종족·직업을 모아 시너지를 켜 보세요.','Your HP hit 0. Save gold for interest, or gather the same race or class to turn on synergies.')+(best>1?L(' 지난 최고 기록은 '+Math.min(best,MAXR)+'라운드예요.',' Your best is round '+Math.min(best,MAXR)+'.'):'');
   if(win)playScene('ending',()=>{$('over').hidden=false;});else $('over').hidden=false;ui();}
 
+/* ---------- saving: the run is kept on this phone at every preparing time; the exit button goes back to the title,
+   and the title offers to continue. A fight in progress is not saved: leaving during it returns to the preparing
+   time just before it. ---------- */
+const SAVE_KEY='sebyeol-save';let saveOK=false;/* off for the blank run made at page load, so it never overwrites a kept run */
+function saveRun(){if(!saveOK||!S||S.phase!=='prep'||S.hp<=0||!$('diff').hidden)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(Object.assign({},S,{sel:null,selItem:null})));}catch(e){}}
+function loadRun(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return o&&o.round&&o.board?o:null;}catch(e){return null;}}
+function dropRun(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
+function useRun(o){S=o;S.phase='prep';S.sel=null;S.selItem=null;S.prepT=PREP;B=null;let m=0;for(const u of [...S.board,...S.bench])if(u&&u.uid>=m)m=u.uid+1;uid=Math.max(uid,m);}
+function showTitle(){const o=loadRun();$('d_resume').hidden=!o;if(o)$('resumeInfo').textContent=L(o.round+'라운드 · '+DIFF[o.diff][0]+' · 체력 '+o.hp+'  (다른 난이도를 고르면 새로 시작해요)','Round '+o.round+' · '+DIFF[o.diff][0]+' · HP '+o.hp+'  (picking a difficulty starts over)');$('over').hidden=true;$('diff').hidden=false;}
+function resumeRun(){const o=loadRun();if(!o)return;useRun(o);saveOK=true;$('over').hidden=true;$('diff').hidden=true;MUSIC.set('home');ui();}
+function leaveRun(){if(S&&S.phase==='prep')saveRun();const o=loadRun();if(o)useRun(o);else if(S){S.phase='prep';B=null;}MUSIC.set('home');showTitle();ui();}
+
 /* ---------- ui ---------- */
 function toast(a,b,ms){const t=$('toast');t.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;t.appendChild(s);}
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms||1300);}
-function ui(){$('app').classList.toggle('fighting',S.phase==='battle');
+function ui(){saveRun();$('app').classList.toggle('fighting',S.phase==='battle');
   $('vRound').textContent=S.round;$('regName').textContent=MAPN[reg(S.round)];$('vHp').textContent=S.hp;$('vGold').textContent=S.gold;$('hpFill').style.width=S.hp+'%';
   $('vInt').textContent=L('이자 +','interest +')+Math.min(intCap(),Math.floor(S.gold/10));
   $('vLv').textContent='Lv'+S.level;$('lXp').textContent=L('배치 ','Units ')+boardCount()+'/'+S.level;$('xpFill').style.width=(S.level<9?S.xp/XPN[S.level]*100:100)+'%';
@@ -366,7 +382,7 @@ function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.c
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
 /* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
-const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206t';});
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206v';});
 const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
   if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
   c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
@@ -409,7 +425,7 @@ function drawUnit0(x,y,o){const st=o.star||1,ga=cx.globalAlpha,R=cs*(o.big?.62:[
     if(o.pop>0){sx*=1+o.pop;sy*=1+o.pop;}
     if(o.die!=null&&!hasPose(o.spr,'_fall'))rot+=(1-o.die/.45)*1.3*(o.face||1);
     cx.save();cx.globalAlpha=ga*fa;cx.translate(x+ox,y+oy+R*.8);cx.rotate(rot);cx.scale(sx*(o.face||1),sy);const bs=o.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol'),blink=((performance.now()/1000+(o.ph||0)*2.7)%3.4)<.13;
-    const md=o.die!=null?(hasPose(o.spr,'_fall')?18:hasPose(o.spr,'_hit')?16:1):o.atkT>0?(hasPose(o.spr,'_wind')&&1-o.atkT/.3<.3?15:comboN(o.spr)&&(o.n||0)%(comboN(o.spr)+1)?20+(o.n||0)%(comboN(o.spr)+1):STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(hasPose(o.spr,'_wind')&&1-o.castT/.45<.22?15:hasSkill(o.spr)?14:STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?(o.side===0&&hasPose(o.spr,'_bhit')?29:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?25:hasPose(o.spr,'_hit')?16:1):o.moving?(o.side===0&&hasPose(o.spr,'_bwalk3')&&hasPose(o.spr,'_bwalk2')?[26,27,28,27]:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?[25,25,25,25]:hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/150+(o.ph||0))%4]:o.side==null&&hasPose(o.spr,'_rest')?24
+    const md=o.die!=null?(hasPose(o.spr,'_fall')?18:hasPose(o.spr,'_hit')?16:1):o.atkT>0?(hasPose(o.spr,'_wind')&&1-o.atkT/.3<.3?15:comboN(o.spr)&&(o.n||0)%(comboN(o.spr)+1)?20+(o.n||0)%(comboN(o.spr)+1):STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(hasPose(o.spr,'_wind')&&1-o.castT/.45<.22?15:hasSkill(o.spr)?14:STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?(o.side===0&&hasPose(o.spr,'_bhit')?29:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?25:hasPose(o.spr,'_hit')?16:1):(o.moving||B&&o.shuf>B.t)?(o.side===0&&hasPose(o.spr,'_bwalk3')&&hasPose(o.spr,'_bwalk2')?[26,27,28,27]:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?[25,25,25,25]:hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/150+(o.ph||0))%4]:o.side==null&&hasPose(o.spr,'_rest')?24
       :o.side===0&&hasPose(o.spr,'_ready')?(B&&B.t<.22&&hasPose(o.spr,'_rest')?24:25)
       :hasPose(o.spr,'_idle')?(Math.floor(performance.now()/1150+(o.ph||0))%2?17:0):blink?1:(STRIKE[bs]&&Math.floor(performance.now()/520+(o.ph||0))%2?7:0);if(o.spr.indexOf(':dark')>=0||typeof drawSheet3d!=='function'||!drawSheet3d(cx,o,o.spr,R*1.008*SPRK,R*.107-R*.91*SPRK)){const v=sprite(o.spr,st,md,0),DX=-R*1.12*SPRK*SPRW,DY=R*.107-R*2.03*SPRK-R*2.24*SPRK*(SPRH-1),DW=R*2.24*SPRK*SPRW,DH=R*2.24*SPRK*SPRH;
       /* stride: the picture is drawn in two parts and the part below the hips leans forward and back around the hip line */
@@ -425,7 +441,8 @@ function drawUnit0(x,y,o){const st=o.star||1,ga=cx.globalAlpha,R=cs*(o.big?.62:[
       if(o.flash>0){cx.globalAlpha=ga*fa*.42*Math.min(1,o.flash/.1);cx.drawImage(whiteOf(v),DX,DY,DW,DH);}}
     cx.restore();}
   if(B&&o.max&&o.die==null)drawStatus(cx,cs,x,y,R,o,B.t);
-  const ringAt=(r,c,w)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();};
+  /* shield / invulnerable / heal marks: a flat glowing ring on the ground at the feet, so the painted figure stays visible */
+  const ringAt=(r,c,w)=>{const fy=y+R*.1,rx=r*.95,ry=r*.3;cx.save();cx.beginPath();cx.ellipse(x,fy,rx,ry,0,0,7);cx.fillStyle=c;cx.globalAlpha*=.18;cx.fill();cx.globalAlpha/=.18;cx.strokeStyle=c;cx.lineWidth=Math.max(1.5,w*.7);cx.stroke();cx.restore();};
   if(o.sh>0)ringAt(R*.98,'#8fd0ff',3);if(B&&o.inv>B.t)ringAt(R*1.04,'#fff',4);if(o.heal>0)ringAt(R*.9,'#5fd6a8',3);
   cx.textAlign='center';cx.textBaseline='middle';
   if(o.star){cx.font=Math.round(cs*.24)+'px Jua,sans-serif';cx.lineWidth=3;cx.strokeStyle='#141a2e';const t='★'.repeat(o.star);cx.strokeText(t,x,y+R*1.08);cx.fillStyle='#ffc94d';cx.fillText(t,x,y+R*1.08);}
@@ -509,7 +526,7 @@ $('scene').onclick=()=>nextLine();$('sceneSkip').onclick=e=>{e.stopPropagation()
 $('helpBtn').onclick=()=>$('help').hidden=false;
 const syncMute=()=>{$('muteBtn').classList.toggle('muted',SFX.muted);};syncMute();$('muteBtn').onclick=()=>{SFX.setMuted(!SFX.muted);syncMute();MUSIC.refresh();sfx('click');};
 if(document.addEventListener)document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.id!=='muteBtn')sfx('click');});$('helpClose').onclick=()=>$('help').hidden=true;$('pressStart').onclick=()=>$('diff').classList.remove('intro');
-$('againBtn').onclick=()=>{$('over').hidden=true;$('diff').hidden=false;};
+$('againBtn').onclick=()=>showTitle();$('d_resume').onclick=()=>resumeRun();$('exitBtn').onclick=()=>leaveRun();
 for(const k of Object.keys(DIFF))$('d_'+k).onclick=()=>{newGame(k);track('game_start',{difficulty:k});playScene('prologue');};
 
 let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
@@ -519,7 +536,7 @@ let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
 function start(data){for(const n of 'abcdefghi')fxSheet(n);newGame();drawTitle();if(typeof SPRITES_READY!=='undefined'&&SPRITES_READY)setTimeout(onSpriteImages,0);
   $('dex').innerHTML=UNITS.map(u=>'<div class="dx"><img alt="" src="'+icon(u.id)+'"><div><b>'+u.n+'</b> <small>'+RACE[u.r].n+'·'+CLS[u.k].n+' · '+u.cost+L('골드',' gold')+'</small><br>'+skText(u.id,1)+'</div></div>').join('');
   if(data&&data.s){try{Object.assign(S,data.s);S.phase='prep';S.sel=null;S.prepT=PREP;ui();}catch(e){newGame();}}
-  $('diff').hidden=!!(data&&data.s);resize();requestAnimationFrame(frame);}
+  if(data&&data.s)$('diff').hidden=true;else showTitle();resize();requestAnimationFrame(frame);}
 const hot=window.claude&&window.claude.hot;
 try{hot&&hot.snapshot&&hot.snapshot(()=>({s:S.phase==='over'?null:{round:S.round,gold:S.gold,hp:S.hp,level:S.level,xp:S.xp,streak:S.streak,board:S.board,bench:S.bench,shop:S.shop,locked:S.locked,tac:S.tac,pick:S.pick,diff:S.diff,bag:S.bag}}));}catch(e){}
 /* start-screen picture: night sky with the three stars and the empty fourth place, Hanbyeol and a disciple of each star */

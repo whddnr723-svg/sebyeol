@@ -33,6 +33,7 @@ button:disabled{opacity:.45;cursor:default}
 #track i.done{background:var(--ok)}
 #track i.cur{background:var(--gold)}
 #helpBtn{width:32px;height:32px;border-radius:50%;font-family:var(--display);font-size:16px;padding:0;flex:none}
+#exitBtn{width:32px;height:32px;border-radius:50%;padding:0;flex:none;display:grid;place-items:center}
 #hudRow{display:grid;grid-template-columns:1.25fr .95fr 1.1fr;gap:6px}
 .pill{background:var(--panel);border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px;min-width:0}
 .pill b{font-family:var(--display);font-weight:400;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
