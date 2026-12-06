@@ -215,17 +215,17 @@ const WALK_IDS=['hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','han
 function hasWalk(spr){const k=spr.split(':')[0];return !!(SPRITE_IMG[k+'_walk1']&&SPRITE_IMG[k+'_walk2']);}
 var SPRITES_READY=false;
 if(typeof Image!=='undefined'&&typeof document!=='undefined'&&document.createElement){let left=IMG_IDS.length+ATK_IDS.length+WALK_IDS.length*3+SKILL_IDS.length+WIND_IDS.length+HIT_IDS.length;const done=()=>{if(--left>0)return;SPRITES_READY=true;if(typeof onSpriteImages==='function')onSpriteImages();};
-  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1206s';}
-  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1206s';}
-  for(const k of WIND_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_wind']=im;done();};im.onerror=done;im.src='sprites/'+k+'_wind.png?v=1206s';}
-  for(const k of HIT_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_hit']=im;done();};im.onerror=done;im.src='sprites/'+k+'_hit.png?v=1206s';}
-  for(const k in COMBO_IDS)for(let i=2;i<=COMBO_IDS[k]+1;i++){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk'+i]=im;if(SPRITES_READY&&typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+'_atk'+i+'.png?v=1206s';}
-  for(const k of SKILL_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_skill']=im;done();};im.onerror=done;im.src='sprites/'+k+'_skill.png?v=1206s';}
-  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1206s';}}
+  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1206t';}
+  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1206t';}
+  for(const k of WIND_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_wind']=im;done();};im.onerror=done;im.src='sprites/'+k+'_wind.png?v=1206t';}
+  for(const k of HIT_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_hit']=im;done();};im.onerror=done;im.src='sprites/'+k+'_hit.png?v=1206t';}
+  for(const k in COMBO_IDS)for(let i=2;i<=COMBO_IDS[k]+1;i++){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk'+i]=im;if(SPRITES_READY&&typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+'_atk'+i+'.png?v=1206t';}
+  for(const k of SKILL_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_skill']=im;done();};im.onerror=done;im.src='sprites/'+k+'_skill.png?v=1206t';}
+  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1206t';}}
 /* how tall to draw each pose relative to standing (sprites/pose_k.json, made by the cutter) so the body keeps its size */
 /* idle, fall, sheathed, guard and weapon-in-hand poses exist only for some units: load just the ones listed in pose_k.json */
-function loadExtraPoses(){if(typeof Image==='undefined')return;for(const [lst,suf] of [[IDLE_IDS,'_idle'],[FALL_IDS,'_fall'],[IMG_IDS,'_rest'],[IMG_IDS,'_ready'],[ARMED_IDS,'_bhit'],[ARMED_IDS,'_bwalk1'],[ARMED_IDS,'_bwalk2'],[ARMED_IDS,'_bwalk3']])for(const k of lst){if(!(k+suf in POSE_K)||SKIP_POSE[k+suf]||SPRITE_IMG[k+suf])continue;const im=new Image();im.onload=()=>{SPRITE_IMG[k+suf]=im;if(typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+suf+'.png?v=1206s';}}
-let POSE_K={};if(typeof fetch==='function')fetch('sprites/pose_k.json?v=1206s').then(r=>r.ok?r.json():{}).then(j=>{POSE_K=j||{};loadExtraPoses();if(typeof onSpriteImages==='function')onSpriteImages();}).catch(()=>{});
+function loadExtraPoses(){if(typeof Image==='undefined')return;for(const [lst,suf] of [[IDLE_IDS,'_idle'],[FALL_IDS,'_fall'],[IMG_IDS,'_rest'],[IMG_IDS,'_ready'],[ARMED_IDS,'_bhit'],[ARMED_IDS,'_bwalk1'],[ARMED_IDS,'_bwalk2'],[ARMED_IDS,'_bwalk3']])for(const k of lst){if(!(k+suf in POSE_K)||SKIP_POSE[k+suf]||SPRITE_IMG[k+suf])continue;const im=new Image();im.onload=()=>{SPRITE_IMG[k+suf]=im;if(typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+suf+'.png?v=1206t';}}
+let POSE_K={};if(typeof fetch==='function')fetch('sprites/pose_k.json?v=1206t').then(r=>r.ok?r.json():{}).then(j=>{POSE_K=j||{};loadExtraPoses();if(typeof onSpriteImages==='function')onSpriteImages();}).catch(()=>{});
 function imgName(img){if(img.nm===undefined)for(const k in SPRITE_IMG)if(SPRITE_IMG[k])SPRITE_IMG[k].nm=k;return img.nm;}
 function drawImgInBox(c,img,id,st,mood,pose){let h=2.25*(IMG_SCALE[id]||1)*(POSE_K[imgName(img)]||1),w=h*img.width/img.height;if(w>3.7){h*=3.7/w;w=3.7;}if(h>3.9){w*=3.9/h;h=3.9;}
   const strike=typeof mood==='string'||mood===5||mood===6||mood===11,raise=mood===2||mood===8,walk=mood===3?1:mood===4?-1:0;
