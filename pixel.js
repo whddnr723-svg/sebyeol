@@ -215,19 +215,24 @@ const WALK_IDS=['hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','han
 function hasWalk(spr){const k=spr.split(':')[0];return !!(SPRITE_IMG[k+'_walk1']&&SPRITE_IMG[k+'_walk2']);}
 var SPRITES_READY=false;
 if(typeof Image!=='undefined'&&typeof document!=='undefined'&&document.createElement){let left=IMG_IDS.length+ATK_IDS.length+WALK_IDS.length*3+SKILL_IDS.length+WIND_IDS.length+HIT_IDS.length;const done=()=>{if(--left>0)return;SPRITES_READY=true;if(typeof onSpriteImages==='function')onSpriteImages();};
-  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1207w';}
-  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1207w';}
-  for(const k of WIND_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_wind']=im;done();};im.onerror=done;im.src='sprites/'+k+'_wind.png?v=1207w';}
-  for(const k of HIT_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_hit']=im;done();};im.onerror=done;im.src='sprites/'+k+'_hit.png?v=1207w';}
-  for(const k in COMBO_IDS)for(let i=2;i<=COMBO_IDS[k]+1;i++){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk'+i]=im;if(SPRITES_READY&&typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+'_atk'+i+'.png?v=1207w';}
-  for(const k of SKILL_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_skill']=im;done();};im.onerror=done;im.src='sprites/'+k+'_skill.png?v=1207w';}
-  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1207w';}}
+  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1208f';}
+  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1208f';}
+  for(const k of WIND_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_wind']=im;done();};im.onerror=done;im.src='sprites/'+k+'_wind.png?v=1208f';}
+  for(const k of HIT_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_hit']=im;done();};im.onerror=done;im.src='sprites/'+k+'_hit.png?v=1208f';}
+  for(const k in COMBO_IDS)for(let i=2;i<=COMBO_IDS[k]+1;i++){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk'+i]=im;if(SPRITES_READY&&typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+'_atk'+i+'.png?v=1208f';}
+  for(const k of SKILL_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_skill']=im;done();};im.onerror=done;im.src='sprites/'+k+'_skill.png?v=1208f';}
+  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1208f';}}
 /* how tall to draw each pose relative to standing (sprites/pose_k.json, made by the cutter) so the body keeps its size */
 /* idle, fall, sheathed, guard and weapon-in-hand poses exist only for some units: load just the ones listed in pose_k.json */
-function loadExtraPoses(){if(typeof Image==='undefined')return;for(const [lst,suf] of [[IDLE_IDS,'_idle'],[FALL_IDS,'_fall'],[IMG_IDS,'_rest'],[IMG_IDS,'_ready'],[ARMED_IDS,'_bhit'],[ARMED_IDS,'_bwalk1'],[ARMED_IDS,'_bwalk2'],[ARMED_IDS,'_bwalk3']])for(const k of lst){if(!(k+suf in POSE_K)||SKIP_POSE[k+suf]||SPRITE_IMG[k+suf])continue;const im=new Image();im.onload=()=>{SPRITE_IMG[k+suf]=im;if(typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+suf+'.png?v=1207w';}}
-let POSE_K={};if(typeof fetch==='function')fetch('sprites/pose_k.json?v=1207w').then(r=>r.ok?r.json():{}).then(j=>{POSE_K=j||{};loadExtraPoses();if(typeof onSpriteImages==='function')onSpriteImages();}).catch(()=>{});
+function loadExtraPoses(){if(typeof Image==='undefined')return;for(const [lst,suf] of [[IDLE_IDS,'_idle'],[FALL_IDS,'_fall'],[IMG_IDS,'_rest'],[IMG_IDS,'_ready'],[ARMED_IDS,'_bhit'],[ARMED_IDS,'_bwalk1'],[ARMED_IDS,'_bwalk2'],[ARMED_IDS,'_bwalk3']])for(const k of lst){if(!(k+suf in POSE_K)||SKIP_POSE[k+suf]||SPRITE_IMG[k+suf])continue;const im=new Image();im.onload=()=>{SPRITE_IMG[k+suf]=im;if(typeof onSpriteImages==='function')onSpriteImages();};im.src='sprites/'+k+suf+'.png?v=1208f';}}
+let POSE_K={};if(typeof fetch==='function')fetch('sprites/pose_k.json?v=1208f').then(r=>r.ok?r.json():{}).then(j=>{POSE_K=j||{};loadExtraPoses();if(typeof onSpriteImages==='function')onSpriteImages();}).catch(()=>{});
 function imgName(img){if(img.nm===undefined)for(const k in SPRITE_IMG)if(SPRITE_IMG[k])SPRITE_IMG[k].nm=k;return img.nm;}
-function drawImgInBox(c,img,id,st,mood,pose){let h=2.25*(IMG_SCALE[id]||1)*(POSE_K[imgName(img)]||1),w=h*img.width/img.height;if(w>3.7){h*=3.7/w;w=3.7;}if(h>3.9){w*=3.9/h;h=3.9;}
+/* in battle our units are drawn as big as their resting picture in the preparing time: the guard stance and the
+   fighting poses are scaled by (resting size / guard size) of that unit, at most 1.35x. DRAW_BK is set per unit by the
+   caller (1 outside battle and for foes) */
+let DRAW_BK=1;const BK={};
+function battleK(spr){const id=String(spr||'').split(':')[0];if(BK[id]!=null)return BK[id];const r=POSE_K[id+'_rest'],q=POSE_K[id+'_ready']||POSE_K[id+'_idle'];if(!Object.keys(POSE_K).length)return 1;return BK[id]=r&&q?Math.min(1.35,Math.max(1,r/q)):1;}
+function drawImgInBox(c,img,id,st,mood,pose){let h=2.25*(IMG_SCALE[id]||1)*(POSE_K[imgName(img)]||1)*DRAW_BK,w=h*img.width/img.height;if(w>3.7){h*=3.7/w;w=3.7;}if(h>3.9){w*=3.9/h;h=3.9;}
   const strike=typeof mood==='string'||mood===5||mood===6||mood===11,raise=mood===2||mood===8,walk=mood===3?1:mood===4?-1:0;
   c.save();c.translate(0,.9);c.rotate(pose?0:strike?.12:raise?-.06:mood===7?.03:0);c.translate(0,walk?-.04:0);
   if(st>=2){c.shadowColor=st>=3?'rgba(255,205,80,.95)':'rgba(220,235,255,.85)';c.shadowBlur=st>=3?14:9;}

@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1207w" charset="utf-8"></script>
-<script src="theme.js?v=1207w" charset="utf-8"></script>
+<script src="style.js?v=1208f" charset="utf-8"></script>
+<script src="theme.js?v=1208f" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -63,7 +63,7 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1207w" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1208f" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
     <h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
@@ -83,19 +83,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1207w" charset="utf-8"></script>
-<script src="field.js?v=1207w" charset="utf-8"></script>
-<script src="pixel.js?v=1207w" charset="utf-8"></script>
-<script src="hero.js?v=1207w" charset="utf-8"></script>
-<script src="people.js?v=1207w" charset="utf-8"></script>
-<script src="beasts.js?v=1207w" charset="utf-8"></script>
-<script src="spirits.js?v=1207w" charset="utf-8"></script>
-<script src="foes.js?v=1207w" charset="utf-8"></script>
-<script src="fx.js?v=1207w" charset="utf-8"></script>
-<script src="skills.js?v=1207w" charset="utf-8"></script>
-<script src="story.js?v=1207w" charset="utf-8"></script>
-<script src="en.js?v=1207w" charset="utf-8"></script>
-<script src="sfx.js?v=1207w" charset="utf-8"></script>
+<script src="data.js?v=1208f" charset="utf-8"></script>
+<script src="field.js?v=1208f" charset="utf-8"></script>
+<script src="pixel.js?v=1208f" charset="utf-8"></script>
+<script src="hero.js?v=1208f" charset="utf-8"></script>
+<script src="people.js?v=1208f" charset="utf-8"></script>
+<script src="beasts.js?v=1208f" charset="utf-8"></script>
+<script src="spirits.js?v=1208f" charset="utf-8"></script>
+<script src="foes.js?v=1208f" charset="utf-8"></script>
+<script src="fx.js?v=1208f" charset="utf-8"></script>
+<script src="skills.js?v=1208f" charset="utf-8"></script>
+<script src="story.js?v=1208f" charset="utf-8"></script>
+<script src="en.js?v=1208f" charset="utf-8"></script>
+<script src="sfx.js?v=1208f" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -126,19 +126,21 @@ function merge(){let again=true,made=null;
     for(const x of all()){if(x.u.star>=3)continue;const k=x.u.id+x.u.star;(g[k]=g[k]||[]).push(x);
       if(g[k].length===3){const [a,b,c]=g[k];const its=[a,b,c].flatMap(q=>q.u.items||[]);a.u.items=its.slice(0,2);S.bag.push(...its.slice(2));arr(b.z)[b.i]=null;arr(c.z)[c.i]=null;a.u.star++;a.u.popAt=performance.now();made=a.u;again=true;break;}}}
   if(made){sfx('merge');}if(made)toast('★'.repeat(made.star)+' '+U[made.id].n+L(' 완성!',' ready!'),skText(made.id,made.star),2000);}
-function buy(i){if(S.phase!=='prep')return false;const id=S.shop[i];if(!id)return false;const d=U[id];
+/* the shop stays open during a fight: what you buy goes to the bench, and three of a kind merge when the fight ends */
+function buy(i){const fight=S.phase==='battle';if(S.phase!=='prep'&&!fight)return false;const id=S.shop[i];if(!id)return false;const d=U[id];
   if(S.gold<d.cost){toast(L('골드가 모자라요','Not enough gold'));return false;}
   let slot=S.bench.indexOf(null);
+  if(slot<0&&fight){toast(L('대기석이 꽉 찼어요','Your bench is full'));return false;}
   if(slot<0){if(countOf(id,1)<2){toast(L('대기석이 꽉 찼어요','Your bench is full'));return false;}
     S.gold-=d.cost;S.shop[i]=null;sfx('buy');const t=all().find(x=>x.u.id===id&&x.u.star===1);
     const o=all().filter(x=>x.u.id===id&&x.u.star===1&&x.u!==t.u)[0];const its=[...(t.u.items||[]),...(o.u.items||[])];t.u.items=its.slice(0,2);S.bag.push(...its.slice(2));arr(o.z)[o.i]=null;t.u.star=2;t.u.popAt=performance.now();merge();if(t.u.star===2){sfx('merge');}if(t.u.star===2)toast('★★ '+d.n+L(' 완성!',' ready!'),skText(id,2),2000);ui();return true;}
-  S.gold-=d.cost;S.shop[i]=null;sfx('buy');S.bench[slot]={uid:uid++,id,star:1,popAt:performance.now()};merge();ui();return true;}
-function reroll(){if(S.phase!=='prep'||S.gold<rrCost())return false;S.gold-=rrCost();rollShop();ui();return true;}
-function buyXp(){if(S.phase!=='prep'||S.gold<4||S.level>=9)return false;S.gold-=4;addXp(4);ui();return true;}
+  S.gold-=d.cost;S.shop[i]=null;sfx('buy');S.bench[slot]={uid:uid++,id,star:1,popAt:performance.now()};if(!fight)merge();ui();return true;}
+function reroll(){if((S.phase!=='prep'&&S.phase!=='battle')||S.gold<rrCost())return false;S.gold-=rrCost();rollShop();ui();return true;}
+function buyXp(){if((S.phase!=='prep'&&S.phase!=='battle')||S.gold<4||S.level>=9)return false;S.gold-=4;addXp(4);ui();return true;}
 function addXp(n){if(S.level>=9)return;S.xp+=n;while(S.level<9&&S.xp>=XPN[S.level]){S.xp-=XPN[S.level];S.level++;}if(S.level>=9)S.xp=0;}
 const sellVal=u=>U[u.id].cost*[0,1,2,6][u.star];
-function sell(s){const u=getU(s);if(!u||S.phase!=='prep')return;if(U[u.id].hero){toast(L('한별은 팔 수 없어요','Hanbyeol can\'t be sold'));return;}S.gold+=sellVal(u);S.bag.push(...(u.items||[]));arr(s.z)[s.i]=null;S.sel=null;ui();}
-function move(from,to){const a=getU(from),b=getU(to);if(!a||(from.z===to.z&&from.i===to.i))return;
+function sell(s){const u=getU(s);if(!u||(S.phase!=='prep'&&!(S.phase==='battle'&&s.z==='h')))return;if(U[u.id].hero){toast(L('한별은 팔 수 없어요','Hanbyeol can\'t be sold'));return;}S.gold+=sellVal(u);S.bag.push(...(u.items||[]));arr(s.z)[s.i]=null;S.sel=null;ui();}
+function move(from,to){const a=getU(from),b=getU(to);if(!a||(from.z===to.z&&from.i===to.i))return;if(S.phase==='battle'&&(from.z!=='h'||to.z!=='h'))return;/* mid-fight only the bench can be rearranged */
   if(from.z==='h'&&to.z==='b'&&!b&&boardCount()>=S.level){toast(L('지금은 '+S.level+'명까지 놓을 수 있어요\n레벨업하면 늘어나요','You can field '+S.level+' units now\nLevel up for more'));return;}
   arr(to.z)[to.i]=a;arr(from.z)[from.i]=b;S.sel=null;ui();}
 function synergy(){const c={};const seen=new Set();
@@ -182,8 +184,14 @@ function startBattle(){if(S.phase!=='prep'||S.pick)return false;if(!boardCount()
   /* weapons come out: a glint on every one of ours as they take up their guard */
   for(const e of ents)if(e.side===0)B.fx.push({k:'spark',x:e.x,y:e.y-.35,t:.28,d:.2,c:'#fff'});
   S.phase='battle';ui();return true;}
-function spawn(k){const t=ET[k];B.ents.push({side:1,fly:k==='bat',spr:k==='boss'?bossSpr(S.round):k,mot:MOT[k],born:B.t,ph:Math.random()*6,proj:'darrow',face:-1,ai:t.ai,col:k==='boss'?'#7a2d4a':'#4a3050',ring:'#ff6b7a',k:k==='boss'?'boss':null,big:t.big,
-  x:COLS/2+(Math.random()-.5)*5,y:.1,hp:B.ehp*t.hp,max:B.ehp*t.hp,dmg:B.edmg*t.dmg,as:t.as,range:t.range,sp:t.sp,th:t.th,dr:0,slow:0,skill:1,cd:.4,n:0,stun:0,slowU:0,slowA:0,flash:0});}
+/* foes come out of the gate painted on the side picture: where that gate is, as a fraction of each picture, turned
+   into field cells with the same fitting paintField uses (null when the picture is not there, e.g. in the simulator) */
+const GATE_H=[[.92,.48],[.95,.45],[.9,.49],[.95,.45],[.92,.42]];
+function gatePos(){const m=Math.max(0,Math.min(4,reg(S.round))),ph=typeof FIELD_HIMG!=='undefined'&&FIELD_HIMG[m];if(!ph||!cs||!FW)return {x:3,y:-5.8};/* picture not there yet (or the simulator): about where the gates are */
+  const sc=Math.max(FW/ph.width,FH/ph.height),dw=ph.width*sc,dh=ph.height*sc,x0=FW-dw,y0=Math.min(0,Math.max(FH-dh,(OY+cs*3.5)-dh/2));
+  return {x:(y0+GATE_H[m][1]*dh-OY)/cs,y:ROWS-(x0+GATE_H[m][0]*dw-OX)/cs};}
+function spawn(k){const t=ET[k],gp=gatePos();B.ents.push({side:1,fly:k==='bat',spr:k==='boss'?bossSpr(S.round):k,mot:MOT[k],born:B.t,ph:Math.random()*6,proj:'darrow',face:-1,ai:t.ai,col:k==='boss'?'#7a2d4a':'#4a3050',ring:'#ff6b7a',k:k==='boss'?'boss':null,big:t.big,
+  x:gp?Math.max(.35,Math.min(COLS-.35,gp.x+(Math.random()-.5)*.7)):COLS/2+(Math.random()-.5)*5,y:gp?Math.min(.1,gp.y+(Math.random()-.5)*.3):.1,hp:B.ehp*t.hp,max:B.ehp*t.hp,dmg:B.edmg*t.dmg,as:t.as,range:t.range,sp:t.sp,th:t.th,dr:0,slow:0,skill:1,cd:.4,n:0,stun:0,slowU:0,slowA:0,flash:0});}
 function hit(a,t,d){if(B.t<t.inv)return;if(t.vulnU>B.t)d*=1.15;if(a.crit&&Math.random()<a.crit){d*=2;B.fx.push({k:'spark',x:t.x,y:t.y,t:.25,big:1,c:'#ffe566'});}
   if(a.burn){t.burnU=B.t+3;t.burnD=Math.max(t.burnD||0,a.dmg*a.burn);}d*=1-t.dr;if(t.ai==='shield'&&a.range>1.5)d*=.5;if(t.sh>0){const x=Math.min(t.sh,d);t.sh-=x;d-=x;if(t.sh<=0&&t.hum){t.resolveU=B.t+3;B.fx.push({txt:L('결의!','Resolve!'),x:t.x,y:t.y-.6,t:.6,c:'#ffd27a'});}}
   t.hp-=d;t.flash=.14;if(a.x!=null){const dx=t.x-a.x,dy=t.y-a.y,L=Math.hypot(dx,dy)||1;t.kb=.14;t.kbx=dx/L;t.kby=dy/L;}
@@ -303,17 +311,17 @@ function step(dt){if(!B)return;/* the ultimate's pause ends with its cut-in on t
     if(!t){if(a.side&&a.y<1)a.y+=a.sp*dt;continue;}
     /* our melee holds its line while the enemy is still walking in, so fights happen where they can be seen;
        an enemy that stopped up there to shoot is charged */
-    if(bd>a.range&&!a.side&&a.range<1.5&&t.y<1.7&&a.y>2.2&&t.moving){a.moving=0;continue;}
+    /* (our melee used to hold its line while foes walked in; foes now come from the gate, so ours march out to meet them) */
     /* enemies that shoot keep walking until they are inside the field, so the fight stays in view */
-    if(bd>a.range||(a.side&&a.range>1.5&&a.y<1.7)){const v=a.sp*sl*dt/bd;a.x+=(t.x-a.x)*v;a.y+=(t.y-a.y)*v;a.moving=1;a.face=t.y>a.y+.05?-1:1;}
-    else{a.moving=0;a.cd-=dt*sl;if(a.cd<=0){a.cd+=1/(a.as*(B.t<a.frenzy?1.4:1)*(B.t<a.resolveU?1.35:1));if(a.surge>0){a.surge--;const d0=a.dmg;a.dmg*=2;attack(a,t,foes,a.side?N:P);a.dmg=d0;if(!a.surge)B.fx.push({k:'spark',x:a.x,y:a.y-.4,t:.2,d:.2,c:'#ffd27a'});}else attack(a,t,foes,a.side?N:P);}}}
+    if(bd>a.range||(a.side&&a.range>1.5&&a.y<1.7)){const v=a.sp*sl*dt*(a.side&&!a.engaged?(a.y<0?2.5:1.8):1)/bd;/* foes run in from the gate until they first close with us */a.x+=(t.x-a.x)*v;a.y+=(t.y-a.y)*v;a.moving=1;a.face=t.y>a.y+.05?-1:1;}
+    else{a.moving=0;a.engaged=1;a.cd-=dt*sl;if(a.cd<=0){a.cd+=1/(a.as*(B.t<a.frenzy?1.4:1)*(B.t<a.resolveU?1.35:1));if(a.surge>0){a.surge--;const d0=a.dmg;a.dmg*=2;attack(a,t,foes,a.side?N:P);a.dmg=d0;if(!a.surge)B.fx.push({k:'spark',x:a.x,y:a.y-.4,t:.2,d:.2,c:'#ffd27a'});}else attack(a,t,foes,a.side?N:P);}}}
   /* bodies push each other apart by their drawn size, so pictures do not pile up (a big ogre or boss needs more room) */
   const SZ=e=>e.sz!=null?e.sz:(e.sz=Math.min(1.7,(typeof IMG_SCALE!=='undefined'&&IMG_SCALE[String(e.spr||'').split(':')[0]])||1)*(e.big?1.15:1));
   for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const a=E[i],b=E[j],d=dist(a,b),m=a.fly!==b.fly?0:.5*(SZ(a)+SZ(b))*(a.side===b.side?1:.9);
     /* eased over a few frames (not all at once), and a unit being moved aside steps with its walk pictures instead of sliding */
     if(d<m&&d>.001){const p=(m-d)/2/d*Math.min(1,10*dt),dx=(a.x-b.x)*p,dy=(a.y-b.y)*p;a.x+=dx;a.y+=dy;b.x-=dx;b.y-=dy;
       if(Math.hypot(dx,dy)>.15*dt){if(!(a.atkT>0)&&!(a.castT>0))a.shuf=B.t+.25;if(!(b.atkT>0)&&!(b.castT>0))b.shuf=B.t+.25;}}}
-  for(const a of E){a.x=Math.max(.35,Math.min(COLS-.35,a.x));a.y=Math.max(.15,Math.min(ROWS-.35,a.y));}
+  for(const a of E){a.x=Math.max(.35,Math.min(COLS-.35,a.x));a.y=Math.max(a.side===1?-8:.15,Math.min(ROWS-.35,a.y));}/* foes may still be on the road from the gate */
   for(const a of E){if(a.heal>0)a.heal-=dt;if(a.hp<=0&&a.boom&&!a.dead){a.dead=1;for(const f of N)if(f.hp>0&&dist(a,f)<=1.6)hit({},f,a.max*a.boom);B.fx.push({k:'boom',x:a.x,y:a.y,r:1.6,t:.5,c:a.col});}}
   if(B.met&&B.t>=B.met.next){B.met.next+=B.met.every;let best=null,bn=0;for(const f of N){if(f.hp<=0)continue;const n=N.filter(g=>g.hp>0&&dist(f,g)<=1.6).length;if(n>bn){bn=n;best=f;}}
     if(best){for(const g of N)if(g.hp>0&&dist(best,g)<=1.6)hit({},g,B.met.dmg);B.fx.push({k:'meteor',x:best.x,y:best.y,t:.32,c:'#ffb347'});B.fx.push({k:'boom',x:best.x,y:best.y,r:1.6,t:.55,d:.3,c:'#ff7a2f'});B.shake=.45;}}
@@ -337,7 +345,7 @@ function endBattle(win){let dmgTaken=0;
   let got='';if(win&&S.bag.length<10&&lastRound%5===0){const ks=Object.keys(ITEMS),id=ks[rnd(ks.length)];S.bag.push(id);got='  ·  '+L(ITEMS[id][0]+' 획득','Got '+ITEMS[id][0]);}
   let freed='';const gid=GEN_AT[lastRound];if(win&&gid&&!S.gens.includes(gid)){S.gens.push(gid);freed=gid;for(const u of [...S.board,...S.bench])if(u&&U[u.id].hero)u.star=heroStar();}
   const gate=!win&&(GEN_AT[lastRound]||lastRound>=MAXR);
-  S.gold+=inc;addXp(2+(has('xp')?2:0));if(!gate){S.round++;if(S.round>=5&&(S.round-5)%8===0)offerTac();}S.phase='prep';MUSIC.set('home');S.prepT=PREP;if(!S.locked)rollShop();S.locked=false;
+  S.gold+=inc;addXp(2+(has('xp')?2:0));if(!gate){S.round++;if(S.round>=5&&(S.round-5)%8===0)offerTac();}S.phase='prep';merge();/* units bought during the fight merge now */MUSIC.set('home');S.prepT=PREP;if(!S.locked)rollShop();S.locked=false;
   sfx(win?'win':'lose');toast((win?L('승리!','Victory!'):L('패배  체력 -','Defeat  HP -')+dmgTaken)+got,L('수입 +','Income +')+inc+' ('+L('기본 ','base ')+base+(int?L(' · 이자 ',' · interest ')+int:'')+(sb?L(' · 연속 ',' · streak ')+sb:'')+(win?L(' · 승리 1',' · win 1'):'')+')',1800);
   if(!gate&&S.round===41)playScene('enter4');else if(!gate&&S.round>1&&(S.round-1)%10===0)toast(L(MAPN[reg(S.round)]+'에 들어섰어요','Entering '+MAPN[reg(S.round)]),MAPT[reg(S.round)],3200);
   if(gate)toast(L((GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'흑화된 금별')+'에게 막혔어요  체력 -','Blocked by '+(GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'Darkened Goldstar')+'  HP -')+dmgTaken,L('이기기 전에는 앞으로 갈 수 없어요. 상점에서 전력을 키워 다시 도전하세요.','You can\'t move on until you win. Build up in the shop and try again.'),3500);
@@ -364,8 +372,8 @@ function toast(a,b,ms){const t=$('toast');t.classList.toggle('top',false);t.styl
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms||1300);}
 function ui(){saveRun();$('app').classList.toggle('fighting',S.phase==='battle');
   $('vRound').textContent=S.round;$('regName').textContent=MAPN[reg(S.round)];$('vHp').textContent=S.hp;$('vGold').textContent=S.gold;$('hpFill').style.width=S.hp+'%';
-  $('vInt').textContent=L('이자 +','interest +')+Math.min(intCap(),Math.floor(S.gold/10));
-  $('vLv').textContent='Lv'+S.level;$('lXp').textContent=L('배치 ','Units ')+boardCount()+'/'+S.level;$('xpFill').style.width=(S.level<9?S.xp/XPN[S.level]*100:100)+'%';
+  $('vInt').textContent='+'+Math.min(intCap(),Math.floor(S.gold/10));$('vInt').title=L('다음 라운드 이자','interest next round');
+  $('vLv').textContent='Lv'+S.level;$('lXp').textContent=boardCount()+'/'+S.level;$('lXp').title=L('배치한 유닛 / 놓을 수 있는 수','units placed / allowed');$('xpFill').style.width=(S.level<9?S.xp/XPN[S.level]*100:100)+'%';
   const tr=$('track');tr.textContent='';for(let i=1;i<=MAXR;i++){const e=document.createElement('i');e.className=(i%5===0?'boss ':'')+(i<S.round?'done':i===S.round?'cur':'');tr.appendChild(e);}
   const sy=synergy(),sn=$('syn');sn.textContent='';
   for(const k in sy){if(S.phase==='prep'&&lastT[k]!==undefined&&sy[k].tier>lastT[k])toast((RACE[k]||CLS[k]).n+L(' 조합 발동!',' synergy on!'),SYN[k][sy[k].tier-1],2200);lastT[k]=sy[k].tier;}
@@ -375,11 +383,11 @@ function ui(){saveRun();$('app').classList.toggle('fighting',S.phase==='battle')
   const prep=S.phase==='prep',sh=$('shop');sh.textContent='';
   S.shop.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.id='shop'+i;
     if(!id){b.className='card empty';b.disabled=true;b.innerHTML='<span class="em">&nbsp;</span><span class="nm">&nbsp;</span><span class="tg">&nbsp;</span><span class="co">&nbsp;</span>';}
-    else{const d=U[id];b.className='card'+(d.cost===5?' leg':'')+(S.gold<d.cost?' poor':'')+(countOf(id,1)>=1?' pair':'');b.style.borderColor=TIERC[d.cost];b.disabled=!prep;
+    else{const d=U[id];b.className='card'+(d.cost===5?' leg':'')+(S.gold<d.cost?' poor':'')+(countOf(id,1)>=1?' pair':'');b.style.borderColor=TIERC[d.cost];b.disabled=!(prep||S.phase==='battle');
       b.innerHTML='<img class="em" alt="" src="'+icon(id)+'"><span class="nm">'+d.n+'</span><span class="tg">'+shortN(d.r)+'·'+shortN(d.k)+'</span><span class="co">'+d.cost+'</span>';
       b.onclick=()=>buy(i);}
     sh.appendChild(b);});
-  $('rerollBtn').disabled=!prep||S.gold<rrCost();$('rrCost').textContent=rrCost();$('xpBtn').disabled=!prep||S.gold<4||S.level>=9;$('lockBtn').disabled=!prep;
+  $('rerollBtn').disabled=!(prep||S.phase==='battle')||S.gold<rrCost();$('rrCost').textContent=rrCost();$('xpBtn').disabled=!(prep||S.phase==='battle')||S.gold<4||S.level>=9;$('lockBtn').disabled=!prep;
   $('lockBtn').classList.toggle('on',S.locked);$('lockBtn').textContent=S.locked?L('잠금됨','Locked'):L('잠금','Lock');
   $('goBtn').disabled=S.phase==='over';$('goBtn').textContent=prep?L('전투 시작','Fight!'):L('속도 '+S.speed+'배','Speed x'+S.speed);
   const u=getU(S.sel),it=$('infoText'),sb=$('sellBtn');
@@ -445,7 +453,7 @@ function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.c
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
 /* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
-const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1207w';});
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1208f';});
 const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
   if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
   c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
@@ -488,7 +496,7 @@ function drawUnit0(x,y,o){const st=o.star||1,ga=cx.globalAlpha,R=cs*(o.big?.62:[
     if(o.pop>0){sx*=1+o.pop;sy*=1+o.pop;}
     if(o.die!=null&&!hasPose(o.spr,'_fall'))rot+=(1-o.die/.45)*1.3*(o.face||1);
     cx.save();cx.globalAlpha=ga*fa;cx.translate(x+ox,y+oy+R*.8);cx.rotate(rot);cx.scale(sx*(o.face||1),sy);const bs=o.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol'),blink=((performance.now()/1000+(o.ph||0)*2.7)%3.4)<.13;
-    const md=o.die!=null?(hasPose(o.spr,'_fall')?18:hasPose(o.spr,'_hit')?16:1):o.atkT>0?(hasPose(o.spr,'_wind')&&1-o.atkT/.3<.3?15:comboN(o.spr)&&(o.n||0)%(comboN(o.spr)+1)?20+(o.n||0)%(comboN(o.spr)+1):STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(hasPose(o.spr,'_wind')&&1-o.castT/.45<.22?15:hasSkill(o.spr)?14:STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?(o.side===0&&hasPose(o.spr,'_bhit')?29:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?25:hasPose(o.spr,'_hit')?16:1):(o.moving||B&&o.shuf>B.t)?(o.side===0&&hasPose(o.spr,'_bwalk3')&&hasPose(o.spr,'_bwalk2')?[26,27,28,27]:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?[25,25,25,25]:hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/150+(o.ph||0))%4]:o.side==null&&hasPose(o.spr,'_rest')?24
+    const md=o.die!=null?(hasPose(o.spr,'_fall')?18:hasPose(o.spr,'_hit')?16:1):o.atkT>0?(hasPose(o.spr,'_wind')&&1-o.atkT/.3<.3?15:comboN(o.spr)&&(o.n||0)%(comboN(o.spr)+1)?20+(o.n||0)%(comboN(o.spr)+1):STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(hasPose(o.spr,'_wind')&&1-o.castT/.45<.22?15:hasSkill(o.spr)?14:STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?(o.side===0&&hasPose(o.spr,'_bhit')?29:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?25:hasPose(o.spr,'_hit')?16:1):(o.moving||B&&o.shuf>B.t)?(o.side===0&&hasPose(o.spr,'_bwalk3')&&hasPose(o.spr,'_bwalk2')?[26,27,28,27]:o.side===0&&ARMED_IDS.includes(o.spr.split(':')[0])&&hasPose(o.spr,'_ready')?[25,25,25,25]:hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/(o.side===1&&!o.engaged?85:150)+(o.ph||0))%4]:o.side==null&&hasPose(o.spr,'_rest')?24
       :o.side===0&&hasPose(o.spr,'_ready')?(B&&B.t<.22&&hasPose(o.spr,'_rest')?24:25)
       :hasPose(o.spr,'_idle')?(Math.floor(performance.now()/1150+(o.ph||0))%2?17:0):blink?1:(STRIKE[bs]&&Math.floor(performance.now()/520+(o.ph||0))%2?7:0);if(o.spr.indexOf(':dark')>=0||typeof drawSheet3d!=='function'||!drawSheet3d(cx,o,o.spr,R*1.008*SPRK,R*.107-R*.91*SPRK)){const v=sprite(o.spr,st,md,0),DX=-R*1.12*SPRK*SPRW,DY=R*.107-R*2.03*SPRK-R*2.24*SPRK*(SPRH-1),DW=R*2.24*SPRK*SPRW,DH=R*2.24*SPRK*SPRH;
       /* stride: the picture is drawn in two parts and the part below the hips leans forward and back around the hip line */
@@ -573,7 +581,7 @@ function slotAt(px,py){const fx=px/cs,fy=py/cs;if(SIDEB){if(fx>=-1.6&&fx<-.45&&f
   if(fx>=0&&fx<3&&fy>=0&&fy<FH7)return {z:'b',i:(2-Math.floor(fx))*COLS+Math.floor(fy)};return null;}
 const overTray=e=>{const t=$('tray').getBoundingClientRect();return e.clientX>=t.left&&e.clientX<=t.right&&e.clientY>=t.top&&e.clientY<=t.bottom;};
 const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left-OX,e.clientY-r.top-OY,r];};
-cv.addEventListener('pointerdown',e=>{if(S.phase!=='prep')return;const [x,y]=pos(e),s=slotAt(x,y),u=getU(s);
+cv.addEventListener('pointerdown',e=>{if(S.phase!=='prep'&&S.phase!=='battle')return;const [x,y]=pos(e),s=slotAt(x,y),u=getU(s);if(S.phase==='battle'&&(!s||s.z!=='h'))return;
   if(x>=cs*3&&y<cs*FH7){const h=pv.find(q=>Math.abs(q.x-x)<cs*.62&&Math.abs(q.y-y)<cs*.8);S.sel=null;ui();if(h){const g=h.k==='boss'&&(GEN_AT[S.round]||(S.round>=MAXR?'geumbyeol':0));$('infoText').innerHTML=g?'<b>'+(g==='geumbyeol'?L('흑화된 금별','Darkened Goldstar'):U[g].n+L(' (흑화)',' (corrupted)'))+'</b> '+(g==='geumbyeol'?L('세 별을 떨어뜨린 그믐별. 이 싸움이 마지막이에요.','The dark star the three stars cast down. This is the final fight.'):L('어둠에 물든 금별의 장군. 이기면 풀려나 상점에 나와요. 이기기 전에는 앞으로 못 가요.','A general of Goldstar, corrupted by darkness. Win to free them into the shop. You can\'t move on until you do.')):'<b>'+EN[h.k][0]+'</b> '+EN[h.k][1];}return;}
   if(u&&S.selItem!=null){const id=S.bag[S.selItem];u.items=u.items||[];if(u.items.length>=2)toast(L('아이템은 유닛 하나에 2개까지예요','Up to 2 items per unit'));else{u.items.push(id);S.bag.splice(S.selItem,1);sfx('equip');toast(U[u.id].n+': '+ITEMS[id][0]+L(' 장착',' equipped'));}S.selItem=null;ui();return;}
   if(!u){if(S.sel&&s){move(S.sel,s);}else{S.sel=null;ui();}return;}
@@ -620,7 +628,7 @@ function drawTitle(){const v=$('titleArt');if(!v||!v.getContext)return;const c=v
   c.fillStyle='#1c1838';c.beginPath();c.moveTo(0,H);c.lineTo(0,140);for(let x=0;x<=W;x+=24)c.lineTo(x,136+Math.sin(x*.05)*6);c.lineTo(W,H);c.fill();
   const put=(id,st,x,s,stage)=>{try{const q=pixCanvas(id,st,stage||0,0);const h=q.height*s,w=q.width*s;c.drawImage(q,x-w/2,H-6-h,w,h);}catch(e){}};
   put('sword',2,72,1.4);put('fox',2,136,1.4);put('whelp',2,298,1.4);put('hanbyeol',1,214,1.95,2);}
-window.__game={playScene,nextLine,pickTac,drawSprite,get S(){return S},get B(){return B},U,UNITS,buy,reroll,buyXp,startBattle,step,move,sell,synergy,newGame,boardCount};
+window.__game={gatePos,get lay(){return {OX,OY,cs,FW,FH}},playScene,nextLine,pickTac,drawSprite,get S(){return S},get B(){return B},U,UNITS,buy,reroll,buyXp,startBattle,step,move,sell,synergy,newGame,boardCount};
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 })();
 </script>

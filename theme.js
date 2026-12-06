@@ -89,7 +89,7 @@ document.head.appendChild(Object.assign(document.createElement('style'),{textCon
 @media (min-width:900px) and (min-height:480px){.chip{font-size:12px;padding:3px 9px}}
 `}));
 /* in battle the shop, hint and shop buttons fold away so the battlefield gets the room; only the speed button stays */
-document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#app.fighting #info,#app.fighting #shop,#app.fighting #bag,#app.fighting #rerollBtn,#app.fighting #xpBtn,#app.fighting #lockBtn{display:none!important}#app.fighting #ctl{grid-template-columns:1fr}'}));
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'/* during a fight the shop stays open (buy, reroll, level up; bought units wait on the bench); only the info line is hidden, keeping its place so the field does not move */#app.fighting #info{visibility:hidden!important;pointer-events:none!important}'}));
 /* ---------- title screen: a blurred copy of the key art fills the screen, the whole picture sits on top uncropped,
    a big gold title with a red seal and a pulsing start button; after the tap, the story and difficulty appear ---------- */
 document.head.appendChild(Object.assign(document.createElement('style'),{textContent:`
@@ -149,5 +149,25 @@ html[lang=en] #diff .sheet h2.title{font-size:38px;letter-spacing:1px}html[lang=
   #diff:not(.intro) #d_normal,#diff:not(.intro) #d_hard,#diff:not(.intro) #d_hell{grid-column:auto;align-items:center;text-align:center;padding:12px 10px;margin-top:8px;min-height:92px;justify-content:center}
   #diff:not(.intro) #d_normal b,#diff:not(.intro) #d_hard b,#diff:not(.intro) #d_hell b{font-size:20px}
   #diff:not(.intro) #d_normal span,#diff:not(.intro) #d_hard span,#diff:not(.intro) #d_hell span{font-size:12px;line-height:1.45}
+}
+/* compact top bar (phones held upright): round, HP, gold, level and the buttons share one slim line, the round track
+   is a thin strip under it, and the combination chips are small - so the top of the field stays visible in a fight */
+@media (orientation:portrait),(max-width:899px) and (min-height:480px){
+  #hud{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px 5px}
+  #hudTop{display:contents}
+  #roundBox{order:1}#roundBox b{font-size:18px}#roundBox small{font-size:9px}#roundBox span{font-size:11px}
+  #hudRow{order:6;flex:0 0 100%;min-width:0;display:flex;gap:4px}
+  #muteBtn{order:3;margin-left:auto}#helpBtn{order:4}#exitBtn{order:5}
+  body #muteBtn,body #helpBtn,body #exitBtn{width:26px;height:26px;font-size:13px}
+  #track{order:7;flex:0 0 100%;height:5px}#track i{height:3px}#track i.boss{height:5px}
+  .pill{padding:2px 7px;border-radius:999px;background:rgba(20,13,9,.62);gap:4px;flex:none;min-width:0}
+  .pill b{font-size:14px}.pill small{font-size:10px}
+  #sHp{flex:0 1 150px;min-width:80px}#sHp .bar{height:4px;min-width:30px}.heart{font-size:12px}
+  #sLv{flex-direction:row;align-items:center;gap:4px;padding-block:2px}#sLv .r{gap:4px;align-items:center}#sLv .bar{width:26px;height:3px}
+  .coin{width:11px;height:11px}
+  #top #syn{display:flex;flex-wrap:wrap;gap:3px}
+  #top #syn .chip{flex-direction:row;gap:4px;padding:1px 7px 2px;font-size:10.5px;border-radius:999px;min-height:0;line-height:1.3}
+  #top #syn .chip .pips i{width:4px;height:4px}
+  #top .tchip{font-size:10px;padding:1px 7px}
 }
 `}));

@@ -39,7 +39,7 @@ const SK={
  archer:['\uad00\ud1b5 \ud654\uc0b4',['\uc77c\uc9c1\uc120\uc758 \uc801\uc744 \ubaa8\ub450 \uaff0\ub6ab\uc74c (3\ubc30)','3.6\ubc30\ub85c \uaff0\ub6ab\uc74c','4.5\ubc30\ub85c \uaff0\ub6ab\uc74c'],4],
  bolt:['\uc5f0\uc1c4 \ubc88\uac1c',['\ubc88\uac1c\uac00 \uc801 4\uba85\uc5d0\uac8c \ud290','\uc801 6\uba85\uc5d0\uac8c \ud290','\uc801 9\uba85\uc5d0\uac8c \ud290'],3]};
 const skText=(id,star)=>SK[id][0]+': '+SK[id][1][star-1];
-const BASE={war:{hp:620,dmg:48,as:.75,range:1.15,sp:1.7},arc:{hp:400,dmg:46,as:.85,range:3.4,sp:1.4},mag:{hp:360,dmg:38,as:.6,range:2.9,sp:1.3}};
+const BASE={war:{hp:620,dmg:55,as:.75,range:1.15,sp:1.7},arc:{hp:400,dmg:46,as:.85,range:4,sp:1.4},mag:{hp:360,dmg:38,as:.6,range:3.4,sp:1.3}};
 const CM=[0,1,1.35,1.75,2.4], SM=[0,1,1.8,3.3];
 const ODDS={3:[75,25,0,0],4:[55,30,15,0],5:[45,33,20,2],6:[30,40,25,5],7:[19,35,35,11],8:[15,25,40,20],9:[10,20,40,30]};
 const XPN={3:4,4:8,5:14,6:24,7:36,8:50};
