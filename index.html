@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1206r" charset="utf-8"></script>
-<script src="theme.js?v=1206r" charset="utf-8"></script>
+<script src="style.js?v=1206s" charset="utf-8"></script>
+<script src="theme.js?v=1206s" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -62,7 +62,7 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206r" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><h2>난이도를 고르세요</h2>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206s" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
     <button class="tcard" id="d_hell" type="button"><b>지옥</b><span>돈 관리, 자리, 적 대응까지 다 맞아야 해요.</span></button>
@@ -81,19 +81,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1206r" charset="utf-8"></script>
-<script src="field.js?v=1206r" charset="utf-8"></script>
-<script src="pixel.js?v=1206r" charset="utf-8"></script>
-<script src="hero.js?v=1206r" charset="utf-8"></script>
-<script src="people.js?v=1206r" charset="utf-8"></script>
-<script src="beasts.js?v=1206r" charset="utf-8"></script>
-<script src="spirits.js?v=1206r" charset="utf-8"></script>
-<script src="foes.js?v=1206r" charset="utf-8"></script>
-<script src="fx.js?v=1206r" charset="utf-8"></script>
-<script src="skills.js?v=1206r" charset="utf-8"></script>
-<script src="story.js?v=1206r" charset="utf-8"></script>
-<script src="en.js?v=1206r" charset="utf-8"></script>
-<script src="sfx.js?v=1206r" charset="utf-8"></script>
+<script src="data.js?v=1206s" charset="utf-8"></script>
+<script src="field.js?v=1206s" charset="utf-8"></script>
+<script src="pixel.js?v=1206s" charset="utf-8"></script>
+<script src="hero.js?v=1206s" charset="utf-8"></script>
+<script src="people.js?v=1206s" charset="utf-8"></script>
+<script src="beasts.js?v=1206s" charset="utf-8"></script>
+<script src="spirits.js?v=1206s" charset="utf-8"></script>
+<script src="foes.js?v=1206s" charset="utf-8"></script>
+<script src="fx.js?v=1206s" charset="utf-8"></script>
+<script src="skills.js?v=1206s" charset="utf-8"></script>
+<script src="story.js?v=1206s" charset="utf-8"></script>
+<script src="en.js?v=1206s" charset="utf-8"></script>
+<script src="sfx.js?v=1206s" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -366,7 +366,7 @@ function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.c
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
 /* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
-const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206r';});
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206s';});
 const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
   if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
   c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
