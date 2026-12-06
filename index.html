@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1206v" charset="utf-8"></script>
-<script src="theme.js?v=1206v" charset="utf-8"></script>
+<script src="style.js?v=1206z" charset="utf-8"></script>
+<script src="theme.js?v=1206z" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -63,7 +63,7 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206v" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1206z" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
     <h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
@@ -83,19 +83,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1206v" charset="utf-8"></script>
-<script src="field.js?v=1206v" charset="utf-8"></script>
-<script src="pixel.js?v=1206v" charset="utf-8"></script>
-<script src="hero.js?v=1206v" charset="utf-8"></script>
-<script src="people.js?v=1206v" charset="utf-8"></script>
-<script src="beasts.js?v=1206v" charset="utf-8"></script>
-<script src="spirits.js?v=1206v" charset="utf-8"></script>
-<script src="foes.js?v=1206v" charset="utf-8"></script>
-<script src="fx.js?v=1206v" charset="utf-8"></script>
-<script src="skills.js?v=1206v" charset="utf-8"></script>
-<script src="story.js?v=1206v" charset="utf-8"></script>
-<script src="en.js?v=1206v" charset="utf-8"></script>
-<script src="sfx.js?v=1206v" charset="utf-8"></script>
+<script src="data.js?v=1206z" charset="utf-8"></script>
+<script src="field.js?v=1206z" charset="utf-8"></script>
+<script src="pixel.js?v=1206z" charset="utf-8"></script>
+<script src="hero.js?v=1206z" charset="utf-8"></script>
+<script src="people.js?v=1206z" charset="utf-8"></script>
+<script src="beasts.js?v=1206z" charset="utf-8"></script>
+<script src="spirits.js?v=1206z" charset="utf-8"></script>
+<script src="foes.js?v=1206z" charset="utf-8"></script>
+<script src="fx.js?v=1206z" charset="utf-8"></script>
+<script src="skills.js?v=1206z" charset="utf-8"></script>
+<script src="story.js?v=1206z" charset="utf-8"></script>
+<script src="en.js?v=1206z" charset="utf-8"></script>
+<script src="sfx.js?v=1206z" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -347,10 +347,13 @@ let FW=0,FH=0,OX=0,OY=0;
    but it is SHOWN lying on its side so the fight runs left to right: screen column = ROWS - y, screen row = x.
    FW6/FH7 = field size in cells on screen, BY = the bench row below it, TF = an effect or zone moved to screen cells. */
 const FW6=ROWS,FH7=COLS,BY=FH7+.25;
+/* phone held sideways: the bench stands as a column left of the field (its 7 seats match the 7 lanes) instead of a row below */
+let SIDEB=false;
 const TF=f=>{const g=Object.assign({},f);if(g.x!=null&&g.y!=null){const X=g.x;g.x=ROWS-g.y;g.y=X;}if(g.x1!=null){const A=g.x1,C=g.x2;g.x1=ROWS-g.y1;g.y1=A;g.x2=ROWS-g.y2;g.y2=C;}if(g.a!=null)g.a+=Math.PI/2;return g;};
 function resize(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
-  const wide=window.innerWidth>=900&&window.innerHeight>=480,topH=wide?0:($('top').offsetHeight||0)+12;
-  cs=Math.max(8,Math.floor(Math.min(w/BENCH,(h-topH)/(BY+.5))));dpr=window.devicePixelRatio||1;FW=w;FH=h;OX=Math.round((w-cs*FW6)/2);OY=Math.round(h-cs*(BY+1)-6);
+  /* the status panel sits beside the field (not over it) on wide screens; on a phone held sideways it floats on the left */
+  const side=window.innerWidth>window.innerHeight&&window.innerHeight<480&&window.innerWidth>=560,wide=window.innerWidth>=900&&window.innerHeight>=480,topH=side?($('hud').offsetHeight||0)+6:wide?0:($('top').offsetHeight||0)+12;SIDEB=side;
+  cs=Math.max(8,Math.floor(Math.min(w/BENCH,(h-topH)/(side?FH7+.75:BY+.5))));dpr=window.devicePixelRatio||1;FW=w;FH=h;OX=Math.round((w-cs*FW6)/2);OY=Math.round(h-cs*(BY+1)-6);if(side){OX=Math.max(OX,Math.round(($('syn').offsetWidth||0)+16+cs*1.7));OY=Math.round(topH+Math.max(4,(h-topH-cs*(FH7+.45))/2));}
   cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*dpr;cv.height=h*dpr;}
 const ro=new ResizeObserver(resize);ro.observe($('stage'));ro.observe($('top'));
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r);}
@@ -382,7 +385,7 @@ function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.c
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
 /* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
-const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206v';});
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1206z';});
 const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
   if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
   c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
@@ -449,7 +452,7 @@ function drawUnit0(x,y,o){const st=o.star||1,ga=cx.globalAlpha,R=cs*(o.big?.62:[
   if(o.items&&o.die==null)o.items.forEach((id,i)=>cx.drawImage(itemCv(id),x-R*1.1+i*R*.56,y+R*.3,R*.56,R*.56));
   if(o.max&&o.die==null){const w=cs*.8,f=Math.max(0,o.hp/o.max),hy=y+R*.9-R*2.03*SPRK*.95-cs*.06;cx.fillStyle='#0b0e1c';cx.fillRect(x-w/2,hy,w,cs*.08);cx.fillStyle=o.side?'#ff6b7a':'#5fd6a8';cx.fillRect(x-w/2,hy,w*f,cs*.08);
     if(o.skN){cx.fillStyle='#0b0e1c';cx.fillRect(x-w/2,hy+cs*.09,w,cs*.05);cx.fillStyle='#6fb6ff';cx.fillRect(x-w/2,hy+cs*.09,w*(o.n%o.skN)/o.skN,cs*.05);}}}
-function slotXY(s){return s.z==='b'?[(2.5-Math.floor(s.i/COLS))*cs,(s.i%COLS+.5)*cs]:[s.i*cs,(BY+.5)*cs];}
+function slotXY(s){return s.z==='b'?[(2.5-Math.floor(s.i/COLS))*cs,(s.i%COLS+.5)*cs]:SIDEB?[-1.05*cs,(s.i+.5)*cs]:[s.i*cs,(BY+.5)*cs];}
 /* ---------- story scenes: a dialogue box over the field, tap to go on ---------- */
 let SCN=null;
 function sceneLine(){const [who,txt]=SCN.lines[SCN.i],dark=who&&who.endsWith('*'),key=who&&who.replace('*',''),sp=key&&SPK[key];
@@ -470,9 +473,12 @@ let curSyn,pv=[];function draw(){curSyn=synergy();cx.setTransform(dpr,0,0,dpr,0,
     cx.fillStyle=on?'rgba(255,255,255,.14)':'rgba(255,255,255,.06)';cx.fill();cx.strokeStyle=on?'rgba(255,255,255,.55)':'rgba(255,255,255,.2)';cx.lineWidth=1;cx.stroke();}
   if(prep){cx.font=Math.round(cs*.2)+'px Jua,sans-serif';cx.textAlign='left';cx.textBaseline='top';cx.lineWidth=3;cx.strokeStyle='rgba(20,30,20,.7)';cx.fillStyle='rgba(255,255,255,.85)';
     cx.font=Math.round(cs*.17)+'px Jua,sans-serif';cx.textAlign='center';cx.textBaseline='middle';for(const [c,t1] of [[2,L('앞줄 피해-','Front dmg-')+(has('front')?25:10)+'%'],[0,L('뒷줄 공격+','Back atk+')+(has('back')?30:10)+'%']]){const lx=(c+.5)*cs,ly=(FH7+.12)*cs;cx.strokeText(t1,lx,ly);cx.fillText(t1,lx,ly);}}
-  rr(-cs*.5,BY*cs-3,cs*BENCH,cs+3,9);cx.fillStyle='#6b4f38';cx.fill();cx.strokeStyle='#3a2a1e';cx.lineWidth=2;cx.stroke();
+  if(SIDEB){const bx=-1.55*cs;rr(bx-3,-3,cs+6,cs*BENCH+6,9);cx.fillStyle='#6b4f38';cx.fill();cx.strokeStyle='#3a2a1e';cx.lineWidth=2;cx.stroke();
+    cx.strokeStyle='rgba(58,42,30,.6)';cx.lineWidth=1;for(let i=1;i<4;i++){cx.beginPath();cx.moveTo(bx-3+i*(cs+6)/4,4);cx.lineTo(bx-3+i*(cs+6)/4,cs*BENCH-4);cx.stroke();}
+    for(let c=0;c<BENCH;c++){rr(bx+3,c*cs+3,cs-6,cs-6,7);cx.fillStyle='rgba(40,28,20,.6)';cx.fill();}}
+  else{rr(-cs*.5,BY*cs-3,cs*BENCH,cs+3,9);cx.fillStyle='#6b4f38';cx.fill();cx.strokeStyle='#3a2a1e';cx.lineWidth=2;cx.stroke();
   cx.strokeStyle='rgba(58,42,30,.6)';cx.lineWidth=1;for(let i=1;i<4;i++){cx.beginPath();cx.moveTo(-cs*.5+4,BY*cs-3+i*(cs+3)/4);cx.lineTo(cs*(BENCH-.5)-4,BY*cs-3+i*(cs+3)/4);cx.stroke();}
-  for(let c=0;c<BENCH;c++){rr((c-.5)*cs+3,BY*cs+1,cs-6,cs-5,7);cx.fillStyle='rgba(40,28,20,.6)';cx.fill();}
+  for(let c=0;c<BENCH;c++){rr((c-.5)*cs+3,BY*cs+1,cs-6,cs-5,7);cx.fillStyle='rgba(40,28,20,.6)';cx.fill();}}
   if(prep){const w=nextWave(),cnt={};for(const q of w.q)cnt[q.k]=(cnt[q.k]||0)+1;const ks=Object.keys(cnt),gap=cs*1.3,PX=cs*4.5,rowsN=Math.ceil(ks.length/2),PY=cs*1.1;
     rr(PX-cs*1.4,PY,cs*2.8,cs*(.62+rowsN*1.5),12);cx.fillStyle='rgba(34,19,15,.84)';cx.fill();cx.strokeStyle='rgba(232,184,74,.55)';cx.lineWidth=1.5;cx.stroke();
     cx.textAlign='center';cx.textBaseline='middle';cx.font=Math.round(cs*.26)+'px Jua,sans-serif';cx.fillStyle='#ffc8ce';
@@ -499,7 +505,7 @@ let curSyn,pv=[];function draw(){curSyn=synergy();cx.setTransform(dpr,0,0,dpr,0,
   if(drag&&drag.moved){cx.globalAlpha=.85;unitAt(drag.u,drag.x,drag.y);cx.globalAlpha=1;}}
 function unitAt(u,x,y,s){const d=U[u.id];if(s&&S.sel&&S.sel.z===s.z&&S.sel.i===s.i){cx.beginPath();cx.arc(x,y,cs*.47,0,7);cx.strokeStyle='#ffc94d';cx.lineWidth=2;cx.stroke();}
   drawUnit(x,y,{spr:sprOf(u),col:RACE[d.r].c,ring:TIERC[d.cost],star:u.star,items:u.items,ph:u.uid*1.7,pop:u.popAt?Math.max(0,1-(performance.now()-u.popAt)/350)*.4:0,aura:s&&s.z==='b'&&((curSyn[d.r]||{}).tier||(curSyn[d.k]||{}).tier||LEG[u.id])});}
-function slotAt(px,py){const fx=px/cs,fy=py/cs;if(fy>=BY&&fy<BY+1){const c=Math.floor(fx+.5);return c>=0&&c<BENCH?{z:'h',i:c}:null;}
+function slotAt(px,py){const fx=px/cs,fy=py/cs;if(SIDEB){if(fx>=-1.6&&fx<-.45&&fy>=0&&fy<BENCH)return {z:'h',i:Math.floor(fy)};}else if(fy>=BY&&fy<BY+1){const c=Math.floor(fx+.5);return c>=0&&c<BENCH?{z:'h',i:c}:null;}
   if(fx>=0&&fx<3&&fy>=0&&fy<FH7)return {z:'b',i:(2-Math.floor(fx))*COLS+Math.floor(fy)};return null;}
 const overTray=e=>{const t=$('tray').getBoundingClientRect();return e.clientX>=t.left&&e.clientX<=t.right&&e.clientY>=t.top&&e.clientY<=t.bottom;};
 const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left-OX,e.clientY-r.top-OY,r];};

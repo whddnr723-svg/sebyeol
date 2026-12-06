@@ -123,4 +123,30 @@ html[lang=en] #diff .sheet h2.title{font-size:38px;letter-spacing:1px}html[lang=
   #diff.intro::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,9,8,0) 55%,rgba(13,9,8,.55) 75%,rgba(13,9,8,.85) 100%)}
   #diff:not(.intro)::after{background-image:url(cover_tall.jpg?v=1130o)}}
 #diff .langBtn{position:fixed!important;top:max(12px,env(safe-area-inset-top,0px))!important;right:12px!important;z-index:3}
+/* phone held sideways: the cover art fills the whole screen; title and start button sit on its darkened lower part */
+@media (orientation:landscape) and (max-height:479px){
+  #diff.intro::after{filter:none;inset:0;background-position:50% 35%;background-size:cover}
+  #diff.intro::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,9,8,0) 45%,rgba(13,9,8,.6) 72%,rgba(13,9,8,.88) 100%)}
+  #diff.intro #titleImg{display:none}
+  #diff.intro .sheet{justify-content:flex-end;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  #diff .sheet h2.title{font-size:34px;letter-spacing:4px;margin:2px 0}
+  #diff .sheet h2.title small{margin-top:5px;font-size:12px}
+  #diff.intro #pressStart{margin:10px auto 0;padding:9px 30px;font-size:16px}
+  /* choosing the difficulty: the same art behind, dimmed; title on top, continue in one line, the three
+     difficulties side by side - everything fits without scrolling */
+  #diff:not(.intro)::after{filter:brightness(.42) saturate(1.1);inset:0;background-position:50% 35%;background-size:cover}
+  #diff:not(.intro) #titleImg{display:none}
+  #diff:not(.intro) .sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-content:center;max-width:760px;
+    padding:max(10px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+  #diff:not(.intro) .sheet>*{grid-column:1/-1}
+  #diff:not(.intro) .sheet h2.title{font-size:30px;margin:0}
+  #diff:not(.intro) .sheet>p{font-size:11.5px;line-height:1.5;margin:6px auto 2px;max-width:640px}
+  #diff:not(.intro) .sheet>h2:not(.title){margin:8px 0 0;font-size:14px}
+  #diff:not(.intro) #d_resume{flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:8px 12px;margin-top:8px;border-color:var(--gold)}
+  #diff:not(.intro) #d_resume b{font-size:16px}
+  #diff:not(.intro) #d_resume span{font-size:12px}
+  #diff:not(.intro) #d_normal,#diff:not(.intro) #d_hard,#diff:not(.intro) #d_hell{grid-column:auto;align-items:center;text-align:center;padding:12px 10px;margin-top:8px;min-height:92px;justify-content:center}
+  #diff:not(.intro) #d_normal b,#diff:not(.intro) #d_hard b,#diff:not(.intro) #d_hell b{font-size:20px}
+  #diff:not(.intro) #d_normal span,#diff:not(.intro) #d_hard span,#diff:not(.intro) #d_hell span{font-size:12px;line-height:1.45}
+}
 `}));

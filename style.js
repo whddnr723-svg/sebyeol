@@ -124,6 +124,40 @@ canvas{display:block;touch-action:none}
   #goBtn{padding:16px 4px;font-size:20px}
   #toast{font-size:22px}
 }
+/* phone held sideways (short and wide): the battlefield takes the whole width, the shop and its buttons sit in one
+   row underneath. The field grid is narrow, so the status panel floats over the empty ground on its left */
+@media (orientation:landscape) and (max-height:479px) and (min-width:560px){
+  #app{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px;
+    padding:4px max(8px,env(safe-area-inset-right,0px)) 4px max(8px,env(safe-area-inset-left,0px))}
+  /* status as one bar across the top; the combination chips stack in a column on the left */
+  #top{grid-area:1/1;justify-self:stretch;gap:5px}
+  #hud{flex-direction:row;align-items:center;gap:8px}
+  #hudRow{flex:1;min-width:0;gap:5px;grid-template-columns:1.5fr 1fr 1.1fr}
+  #hudTop{flex:0 1 auto;order:2;gap:6px}
+  #track{flex:0 1 110px;width:110px}
+  .pill{padding:3px 7px}
+  #syn{width:min(118px,15vw);grid-template-columns:1fr;gap:3px}
+  .chip{font-size:11px;padding:2px 4px 3px;flex-direction:row;justify-content:space-between}
+  #tacRow{width:min(118px,15vw)}
+  #info{grid-area:1/1;align-self:end;justify-self:start;width:min(200px,24vw);min-height:0;padding:5px 7px;margin-bottom:4px;z-index:2;background:rgba(20,26,46,.82)}
+  #infoText{font-size:11px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #stage{grid-area:1/1;margin:-4px -8px 0;min-height:0}
+  #tray{grid-area:2/1;flex-direction:row;align-items:stretch;gap:6px}
+  #bag{flex:none;max-width:20vw}
+  #shop{flex:1;min-width:0;grid-template-columns:repeat(5,1fr);gap:5px;padding-top:7px}
+  .card{padding:3px 2px 2px;gap:0}
+  .card .em{width:28px;height:28px;flex:none}
+  .card .nm{font-size:11px;letter-spacing:-.3px}
+  .card .tg{display:none}
+  #ctl{flex:none;width:min(270px,34vw);grid-template-columns:1fr 1fr auto;gap:4px;padding-top:7px}
+  #ctl button{padding:5px 3px;font-size:12px}
+  #lockBtn{padding-inline:8px}
+  #goBtn{padding:7px 4px;font-size:15px}
+  .it{width:30px;height:30px}
+  #toast{font-size:16px;padding:8px 12px}
+  .sheet{padding:12px;max-width:560px}
+  body #muteBtn,body #helpBtn,body #exitBtn{width:28px;height:28px}
+}
 
 /* items */
 #bag{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
