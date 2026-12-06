@@ -7,8 +7,17 @@ const FIELD_PAL=[
  {g:['#4a5468','#8a96ad','#dfe8f2','#c8d6e6'],road:['#7a8296','#9aa6bc','#c4cede','#d8e0ea'],tuft:['#ffffff','#a9b8cc'],flw:['#ffffff','#e6f0ff'],wall:'#5a6478',sky:['#2a3248','#5a6680'],glow:'160,200,255',vig:'20,30,60',stone:'#9aa6bc'},
  {g:['#10242a','#18363e','#1f4a4c','#163a3c'],road:['#14262a','#2a3a3a','#4a5a50','#5a6a5c'],tuft:['#4fa3a0','#164040'],flw:['#bfefff','#7fe0d6'],wall:'#1a2a30',sky:['#05101a','#10242e'],glow:'90,200,255',vig:'0,15,25',stone:'#5a6a70'},
  {g:['#1a0f1e','#2a1530','#2e1a36','#24142c'],road:['#1a0a12','#3a1620','#5a2030','#6a2838'],tuft:['#6a4a8a','#2a1a3a'],flw:['#8fb0ff','#ff6b7a'],wall:'#2a1020',sky:['#05020a','#1a0a1e'],glow:'255,60,80',vig:'10,0,20',stone:'#4a3a50'}];
+/* painted battlefield pictures (field_1..5.jpg, one per region), loaded the first time a region is shown; while one
+   is missing, or if it fails to load, the scenery below is drawn instead */
+const FIELD_IMG={},FIELD_REQ={};
+function fieldImg(m){if(!FIELD_REQ[m]&&typeof Image!=='undefined'){FIELD_REQ[m]=1;const im=new Image();im.onload=()=>{FIELD_IMG[m]=im;};im.src='field_'+(m+1)+'.jpg?v=1215a';}return FIELD_IMG[m];}
 function paintField(c,FW,FH,cs,ox,oy,m){
   m=Math.max(0,Math.min(4,m||0));const P=FIELD_PAL[m];
+  const pic=fieldImg(m);
+  if(pic){/* cover the whole canvas, top edge first so the enemy gate stays at the top */
+    const sc=Math.max(FW/pic.width,FH/pic.height),dw=pic.width*sc,dh=pic.height*sc;c.drawImage(pic,(FW-dw)/2,0,dw,dh);
+    c.fillStyle='rgba(8,6,16,.16)';c.fillRect(0,0,FW,FH);
+    const vr=Math.max(FW,FH),g=c.createRadialGradient(FW/2,FH*.5,vr*.3,FW/2,FH*.5,vr*.8);g.addColorStop(0,'rgba('+P.vig+',0)');g.addColorStop(1,'rgba('+P.vig+',.45)');c.fillStyle=g;c.fillRect(0,0,FW,FH);return;}
   const W=cs*7,H=cs*6,mx=ox+W/2,ln=oy+cs*3,k=Math.max(1,FW/W),PI=Math.PI;let seed=11+m*977;const R=()=>(seed=seed*16807%2147483647)/2147483647;
   const ellF=(x,y,rx,ry,f,s,w)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);if(f){c.fillStyle=f;c.fill();}if(s){c.strokeStyle=s;c.lineWidth=w||1.5;c.stroke();}};
   let g=c.createLinearGradient(0,oy,0,oy+H);g.addColorStop(0,P.g[0]);g.addColorStop(.4,P.g[1]);g.addColorStop(.52,P.g[2]);g.addColorStop(1,P.g[3]);c.fillStyle=g;c.fillRect(0,0,FW,FH);

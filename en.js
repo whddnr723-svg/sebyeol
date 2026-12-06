@@ -49,7 +49,7 @@ const I18N={
 "장군 무결":"General Mugyeol","장군 두두리":"General Duduri","장군 백산":"General Baeksan","장군 미르":"General Mireu","장군 가온":"General Gaon","한별":"Hanbyeol",
 /* skills */
 "회전 베기":"Spin Slash","주변 적을 모두 벰 (2배)":"Slashes all nearby enemies (2x)","범위가 넓어지고 2.3배":"Wider, 2.3x","범위가 더 넓어지고 2.7배":"Even wider, 2.7x",
-"물어뜯기":"Maul","3배 피해, 3초간 공격이 빨라짐":"3x damage, attacks faster for 3s","3배 피해, 4초간 빨라짐":"3x damage, faster for 4s","3배 피해, 5초간 빨라짐":"3x damage, faster for 5s",
+"물어뜯기":"Maul","3배 피해와 출혈, 3초간 공격이 빨라짐":"3x damage and bleeding, attacks faster for 3s","3배 피해와 출혈, 4초간 빨라짐":"3x damage and bleeding, faster for 4s","3배 피해와 출혈, 5초간 빨라짐":"3x damage and bleeding, faster for 5s",
 "바위 던지기":"Rock Throw","2.5배 피해와 1초 기절":"2.5x damage and a 1s stun","2.5배 피해와 1.5초 기절":"2.5x damage and a 1.5s stun","2.5배 피해와 2초 기절":"2.5x damage and a 2s stun",
 "불바다":"Sea of Fire","3초 동안 타는 불 장판을 깜":"Leaves burning ground for 3s","불 장판이 넓어짐":"Wider fire","파란 불, 장판이 더 넓어짐":"Blue fire, even wider",
 "급강하":"Dive","체력이 가장 낮은 적을 3배로 쪼음":"Pecks the weakest enemy for 3x","3.6배로 쪼음":"Pecks for 3.6x","4.5배로 쪼음":"Pecks for 4.5x",
@@ -212,7 +212,7 @@ const I18N={
   ": The next enemies are shown at the top while you prepare. Tap them to see their habits. Bats dive your back row; shieldbearers shrug off arrows and magic. Adapt your rows and synergies.",
 "아이템":"Items",": 아이템은 보스를 잡았을 때만 나와요(5라운드마다). 아이템을 누른 뒤 유닛을 누르면 장착돼요. 유닛 하나에 2개까지예요.":
   ": Items drop only from bosses (every 5 rounds). Tap an item, then a unit, to equip it. Up to 2 per unit.",
-"전술":"Tactics",": 3라운드부터 4라운드마다 전술 3개 중 1개를 골라요. 판이 끝날 때까지 이어져요.":": From round 3, every 4 rounds, choose 1 of 3 tactics. They last the whole run.",
+"전술":"Tactics",": 5라운드부터 8라운드마다 전술 3개 중 1개를 골라요. 판이 끝날 때까지 이어져요.":": From round 5, every 8 rounds, choose 1 of 3 tactics. They last the whole run.",
 "전설 유닛":"Legendary units",": 5골드짜리 전설 유닛 4종은 레벨 7부터 아주 드물게 상점에 나와요(레벨 9에서도 4%). 금빛 카드로 보여요. 전설 유닛은 판에 놓기만 해도 혼자서 켜지는 고유 조합이 있어요.":
   ": Four 5-gold legends appear rarely from level 7 (4% even at level 9), shown as gold cards. Each has its own synergy that turns on by itself.",
 "마법 계통":"Magic schools",": 마법사의 기본 공격에 종족 마법이 붙어요. 인간의 도술은 세 번에 한 번 적을 묶고, 용족의 마법은 맞은 적 주변까지 터지고, 정령술은 불(화상)·번개(옆 적에게 튐)·바람(느려짐), 동물과 도깨비의 주술은 적의 공격력을 잠깐 25% 떨어뜨려요.":": A mage's basic attack carries its folk's magic. Human Taoist talismans bind the target every third hit, dragon-kin arcane bursts around the target, spirits use their element (fire burns, lightning jumps, wind slows), and beast and goblin hexes cut the target's damage by 25% for a moment.",

@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1204a" charset="utf-8"></script>
-<script src="theme.js?v=1204a" charset="utf-8"></script>
+<script src="style.js?v=1215a" charset="utf-8"></script>
+<script src="theme.js?v=1215a" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -62,7 +62,7 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1204a" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><h2>난이도를 고르세요</h2>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1215a" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
     <button class="tcard" id="d_hell" type="button"><b>지옥</b><span>돈 관리, 자리, 적 대응까지 다 맞아야 해요.</span></button>
@@ -70,7 +70,7 @@
   <div class="modal" id="tac" hidden><div class="sheet"><h2>전술을 하나 고르세요</h2><p>고른 전술은 이번 판이 끝날 때까지 이어져요.</p><div id="tacList"></div></div></div>
   <div class="modal" id="help" hidden><div class="sheet">
     <h2>한별전 규칙</h2>
-    <ul><li><b>사기</b>: 아래 상점에서 유닛을 눌러 사요. 산 유닛은 대기석(맨 아랫줄)에 들어와요.</li><li><b>놓기</b>: 유닛을 끌어서 밝은 칸에 놓아요. 레벨만큼만 놓을 수 있어요.</li><li><b>합치기</b>: 같은 유닛 3개를 모으면 별 2개로, 별 2개짜리 3개면 별 3개로 자동으로 합쳐져요. 별이 오르면 몸집이 커지고 은빛·금빛 후광이 생기며 스킬도 강해져요.</li><li><b>전투</b>: 전투 시작을 누르면 알아서 싸워요. 60초 안에 적을 다 잡으면 이겨요.</li><li>50라운드를 버티면 이겨요. 5라운드마다 보스가 나와요.</li></ul><details><summary>조합과 자리</summary><ul><li><b>조합</b>: 종족(해별의 백성, 달별의 무리, 샛별의 물족)은 서로 다른 유닛 3종, 6종, 직업과 금별의 가신은 2종, 4종을 모으면 특수 능력이 생겨요. 위쪽 칩을 누르면 어떤 능력인지 나와요. 조합이 켜진 유닛은 금색 테두리가 생겨요.</li><li><b>자리</b>: 앞줄(방어선 쪽)은 받는 피해가 줄고, 뒷줄은 공격력이 올라요.</li><li><b>적의 버릇</b>: 준비 시간에 위쪽에 이번에 올 적이 보여요. 누르면 버릇이 나와요. 박쥐는 뒷줄을 덮치고, 방패병은 화살과 마법에 강해요. 적에 맞춰 자리와 조합을 바꾸세요.</li><li><b>돈</b>: 라운드마다 2골드에, 가진 돈 10골드마다 이자 1골드(최대 3), 연승·연패 보너스가 붙어요.</li><li><b>팔기</b>: 유닛을 상점 쪽으로 끌어다 놓거나, 유닛을 누른 뒤 판매를 눌러요.</li></ul></details><details><summary>한별과 장군</summary><ul><li><b>한별</b>: 주인공이에요. 처음부터 판에 있고 팔 수 없어요. 장군을 풀어 줄 때마다 강해지고 모습이 바뀌어요. 장군 2명이면 별 2개, 4명이면 별 3개가 돼요.</li><li><b>장군</b>: 10, 20, 30, 40, 45라운드에 금별의 장군이 흑화된 채 나와요. 이기면 어둠에서 풀려나 상점에 나와요. 지면 다음 라운드로 못 가고, 이길 때까지 다시 싸워요.</li><li><b>아이템</b>: 아이템은 보스를 잡았을 때만 나와요(5라운드마다). 아이템을 누른 뒤 유닛을 누르면 장착돼요. 유닛 하나에 2개까지예요.</li><li><b>전술</b>: 3라운드부터 4라운드마다 전술 3개 중 1개를 골라요. 판이 끝날 때까지 이어져요.</li><li><b>전설 유닛</b>: 5골드짜리 전설 유닛 4종은 레벨 7부터 아주 드물게 상점에 나와요(레벨 9에서도 4%). 금빛 카드로 보여요. 전설 유닛은 판에 놓기만 해도 혼자서 켜지는 고유 조합이 있어요.</li></ul></details><details><summary>종족마다 다른 싸움</summary><ul><li><b>마법 계통</b>: 마법사의 기본 공격에 종족 마법이 붙어요. 인간의 도술은 세 번에 한 번 적을 묶고, 용족의 마법은 맞은 적 주변까지 터지고, 정령술은 불(화상)·번개(옆 적에게 튐)·바람(느려짐), 동물과 도깨비의 주술은 적의 공격력을 잠깐 25% 떨어뜨려요.</li><li><b>궁수 종족</b>: 궁수도 종족마다 달라요. 인간은 세 번에 한 번 급소를 맞혀 2배, 사냥매의 깃털은 출혈, 바람 정령의 바람 칼날은 적을 뒤로 밀고 느리게, 불도마뱀의 불침은 화상을 입혀요.</li><li><b>암살자 종족</b>: 암살자도 종족마다 달라요. 자객은 독을 묻혀 중독, 먹표범·달빛 늑대·백산은 체력이 절반 아래인 적에게 1.5배, 그림자 도깨비는 세 번에 한 번 연기에 숨어 잠깐 무적, 안개 이무기는 물린 적이 3초 동안 피해를 15% 더 받아요.</li></ul></details>
+    <ul><li><b>사기</b>: 아래 상점에서 유닛을 눌러 사요. 산 유닛은 대기석(맨 아랫줄)에 들어와요.</li><li><b>놓기</b>: 유닛을 끌어서 밝은 칸에 놓아요. 레벨만큼만 놓을 수 있어요.</li><li><b>합치기</b>: 같은 유닛 3개를 모으면 별 2개로, 별 2개짜리 3개면 별 3개로 자동으로 합쳐져요. 별이 오르면 몸집이 커지고 은빛·금빛 후광이 생기며 스킬도 강해져요.</li><li><b>전투</b>: 전투 시작을 누르면 알아서 싸워요. 60초 안에 적을 다 잡으면 이겨요.</li><li>50라운드를 버티면 이겨요. 5라운드마다 보스가 나와요.</li></ul><details><summary>조합과 자리</summary><ul><li><b>조합</b>: 종족(해별의 백성, 달별의 무리, 샛별의 물족)은 서로 다른 유닛 3종, 6종, 직업과 금별의 가신은 2종, 4종을 모으면 특수 능력이 생겨요. 위쪽 칩을 누르면 어떤 능력인지 나와요. 조합이 켜진 유닛은 금색 테두리가 생겨요.</li><li><b>자리</b>: 앞줄(방어선 쪽)은 받는 피해가 줄고, 뒷줄은 공격력이 올라요.</li><li><b>적의 버릇</b>: 준비 시간에 위쪽에 이번에 올 적이 보여요. 누르면 버릇이 나와요. 박쥐는 뒷줄을 덮치고, 방패병은 화살과 마법에 강해요. 적에 맞춰 자리와 조합을 바꾸세요.</li><li><b>돈</b>: 라운드마다 2골드에, 가진 돈 10골드마다 이자 1골드(최대 3), 연승·연패 보너스가 붙어요.</li><li><b>팔기</b>: 유닛을 상점 쪽으로 끌어다 놓거나, 유닛을 누른 뒤 판매를 눌러요.</li></ul></details><details><summary>한별과 장군</summary><ul><li><b>한별</b>: 주인공이에요. 처음부터 판에 있고 팔 수 없어요. 장군을 풀어 줄 때마다 강해지고 모습이 바뀌어요. 장군 2명이면 별 2개, 4명이면 별 3개가 돼요.</li><li><b>장군</b>: 10, 20, 30, 40, 45라운드에 금별의 장군이 흑화된 채 나와요. 이기면 어둠에서 풀려나 상점에 나와요. 지면 다음 라운드로 못 가고, 이길 때까지 다시 싸워요.</li><li><b>아이템</b>: 아이템은 보스를 잡았을 때만 나와요(5라운드마다). 아이템을 누른 뒤 유닛을 누르면 장착돼요. 유닛 하나에 2개까지예요.</li><li><b>전술</b>: 5라운드부터 8라운드마다 전술 3개 중 1개를 골라요. 판이 끝날 때까지 이어져요.</li><li><b>전설 유닛</b>: 5골드짜리 전설 유닛 4종은 레벨 7부터 아주 드물게 상점에 나와요(레벨 9에서도 4%). 금빛 카드로 보여요. 전설 유닛은 판에 놓기만 해도 혼자서 켜지는 고유 조합이 있어요.</li></ul></details><details><summary>종족마다 다른 싸움</summary><ul><li><b>마법 계통</b>: 마법사의 기본 공격에 종족 마법이 붙어요. 인간의 도술은 세 번에 한 번 적을 묶고, 용족의 마법은 맞은 적 주변까지 터지고, 정령술은 불(화상)·번개(옆 적에게 튐)·바람(느려짐), 동물과 도깨비의 주술은 적의 공격력을 잠깐 25% 떨어뜨려요.</li><li><b>궁수 종족</b>: 궁수도 종족마다 달라요. 인간은 세 번에 한 번 급소를 맞혀 2배, 사냥매의 깃털은 출혈, 바람 정령의 바람 칼날은 적을 뒤로 밀고 느리게, 불도마뱀의 불침은 화상을 입혀요.</li><li><b>암살자 종족</b>: 암살자도 종족마다 달라요. 자객은 독을 묻혀 중독, 먹표범·달빛 늑대·백산은 체력이 절반 아래인 적에게 1.5배, 그림자 도깨비는 세 번에 한 번 연기에 숨어 잠깐 무적, 안개 이무기는 물린 적이 3초 동안 피해를 15% 더 받아요.</li></ul></details>
     <details><summary>유닛과 스킬</summary><p>유닛마다 고유 스킬이 있어요. 체력 아래 파란 막대가 차면 스킬을 써요. 별이 오르면 스킬도 강해져요.</p><div id="dex"></div></details>
     <button class="big" id="helpClose" type="button">닫기</button>
   </div></div>
@@ -80,19 +80,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1204a" charset="utf-8"></script>
-<script src="field.js?v=1204a" charset="utf-8"></script>
-<script src="pixel.js?v=1204a" charset="utf-8"></script>
-<script src="hero.js?v=1204a" charset="utf-8"></script>
-<script src="people.js?v=1204a" charset="utf-8"></script>
-<script src="beasts.js?v=1204a" charset="utf-8"></script>
-<script src="spirits.js?v=1204a" charset="utf-8"></script>
-<script src="foes.js?v=1204a" charset="utf-8"></script>
-<script src="fx.js?v=1204a" charset="utf-8"></script>
-<script src="skills.js?v=1204a" charset="utf-8"></script>
-<script src="story.js?v=1204a" charset="utf-8"></script>
-<script src="en.js?v=1204a" charset="utf-8"></script>
-<script src="sfx.js?v=1204a" charset="utf-8"></script>
+<script src="data.js?v=1215a" charset="utf-8"></script>
+<script src="field.js?v=1215a" charset="utf-8"></script>
+<script src="pixel.js?v=1215a" charset="utf-8"></script>
+<script src="hero.js?v=1215a" charset="utf-8"></script>
+<script src="people.js?v=1215a" charset="utf-8"></script>
+<script src="beasts.js?v=1215a" charset="utf-8"></script>
+<script src="spirits.js?v=1215a" charset="utf-8"></script>
+<script src="foes.js?v=1215a" charset="utf-8"></script>
+<script src="fx.js?v=1215a" charset="utf-8"></script>
+<script src="skills.js?v=1215a" charset="utf-8"></script>
+<script src="story.js?v=1215a" charset="utf-8"></script>
+<script src="en.js?v=1215a" charset="utf-8"></script>
+<script src="sfx.js?v=1215a" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -142,7 +142,7 @@ function synergy(){const c={};const seen=new Set();
   for(const u of S.board){if(!u||seen.has(u.id))continue;seen.add(u.id);const d=U[u.id];c[d.r]=(c[d.r]||0)+1;c[d.k]=(c[d.k]||0)+1;}
   const t={};for(const k of Object.keys(SYN)){const n=c[k]||0,th=RACE3[k]?[3,6]:[2,4];t[k]={n,th,tier:n>=th[1]?2:n>=th[0]?1:0};}return t;}
 
-/* ---------- tactics: pick one of three before rounds 3, 7, 11, 15 ---------- */
+/* ---------- tactics: pick one of three before rounds 5, 13, 21, 29, 37, 45 ---------- */
 const has=id=>S.tac.includes(id),intCap=()=>has('interest')?5:3,heroStar=()=>S.gens.length>=4?3:S.gens.length>=2?2:1,rrCost=()=>has('reroll')?1:2;
 function offerTac(){const p=Object.keys(TAC).filter(k=>!has(k)).sort(()=>Math.random()-.5).slice(0,3);if(p.length)S.pick=p;}
 function pickTac(i){if(!S.pick)return;const id=S.pick[i];S.tac.push(id);S.pick=null;if(id==='loot')S.gold+=12;toast(L('전술: ','Tactic: ')+TAC[id][0],TAC[id][1],2200);ui();}
@@ -180,7 +180,9 @@ function spawn(k){const t=ET[k];B.ents.push({side:1,fly:k==='bat',spr:k==='boss'
   x:COLS/2+(Math.random()-.5)*5,y:.1,hp:B.ehp*t.hp,max:B.ehp*t.hp,dmg:B.edmg*t.dmg,as:t.as,range:t.range,sp:t.sp,th:t.th,dr:0,slow:0,skill:1,cd:.4,n:0,stun:0,slowU:0,slowA:0,flash:0});}
 function hit(a,t,d){if(B.t<t.inv)return;if(t.vulnU>B.t)d*=1.15;if(a.crit&&Math.random()<a.crit){d*=2;B.fx.push({k:'spark',x:t.x,y:t.y,t:.25,big:1,c:'#ffe566'});}
   if(a.burn){t.burnU=B.t+3;t.burnD=Math.max(t.burnD||0,a.dmg*a.burn);}d*=1-t.dr;if(t.ai==='shield'&&a.range>1.5)d*=.5;if(t.sh>0){const x=Math.min(t.sh,d);t.sh-=x;d-=x;}
-  t.hp-=d;t.flash=.12;if(a.slow){t.slowU=B.t+1.5;t.slowA=a.slow;}
+  t.hp-=d;t.flash=.14;if(a.x!=null){const dx=t.x-a.x,dy=t.y-a.y,L=Math.hypot(dx,dy)||1;t.kb=.14;t.kbx=dx/L;t.kby=dy/L;}
+  /* a brief freeze on the heavy hits (skills, boss slams), at most once every .45s of battle time */
+  if(a.castT>0||(a.k==='boss'&&a.n%3===0)){if(!B.hs&&B.t>=(B.hsCool||0)){B.hs=a.k==='boss'?.07:.05;B.hsCool=B.t+.45;}}if(a.slow){t.slowU=B.t+1.5;t.slowA=a.slow;}
   if(a.leech&&a.hp>0){a.hp=Math.min(a.max,a.hp+d*a.leech);a.heal=.25;}
   if(t.guard&&!t.guarded&&t.hp>0&&t.hp<t.max*.4){t.guarded=1;t.inv=B.t+t.guard;B.fx.push({x:t.x,y:t.y,r:.7,t:.4,c:'#fff'});}}
 /* race magic on a mage's basic attack: tao binds (short stop), arcane bursts around the target,
@@ -214,19 +216,19 @@ function attack(a,t,foes,allies){a.n++;const d=a.dmg*(a.amp||1)*(a.weakU>B.t?.75
     if(far&&a.side===0&&a.k==='mag'&&a.school)schoolHit(a,t,foes,d);
     if(far&&a.side===0&&a.k==='arc'&&a.school)archerHit(a,t,d);
     if(!far&&a.side===0&&a.k==='asn')assassinHit(a,t,d);
-    if(far){const mg=a.side===0&&a.k==='mag'&&a.school,mc=mg?a.schoolC:pc;sfx(mg?(a.school==='hex'?'hex':'magic'):'shot');fx({p:a.proj||'orb',x1:a.x,y1:a.y,x2:t.x,y2:t.y,t:mg?.22:.16,c:mc});fx(mg?{k:SCHOOLH[a.school],x:t.x,y:t.y,r:.45,t:.4,d:.2,c:mc}:{k:'spark',x:t.x,y:t.y,t:.2,d:.14,c:pc});}
+    if(far){const mg=a.side===0&&a.k==='mag'&&a.school,mc=mg?a.schoolC:pc;sfx(mg?(a.school==='hex'?'hex':'magic'):'shot');if(mg)fx({k:'charge',x:a.x+a.adx*.3,y:a.y-.2,t:.25,c:mc});fx({p:a.proj||'orb',x1:a.x,y1:a.y,x2:t.x,y2:t.y,t:mg?.26:.16,d:mg?.1:0,c:mc});fx(mg?{k:SCHOOLH[a.school],x:t.x,y:t.y,r:.45,t:.45,d:.34,c:mc}:{k:'spark',x:t.x,y:t.y,t:.2,d:.14,c:pc});}
     else{sfx(a.mvHit==='bite'?'bite':(a.mvHit==='slash'||a.mot==='slash')?'slash':'hit');if(a.mvHit==='shuriken')fx({p:'shuriken',x1:a.x,y1:a.y,x2:t.x,y2:t.y,t:.14});fx({k:a.mvHit==='shuriken'?'spark':a.mvHit?a.mvHit:a.mot==='maul'?(a.n%2?'bite':'claw'):a.mot==='punch'?'ring':a.mot==='pounce'?'claw':a.mot==='swoop'?'claw':'slash',r:.35,x:t.x,y:t.y,a:ang,t:.22,d:.1,c:ec,big:a.mot==='slash'?1:0});fx({k:'spark',x:t.x,y:t.y,t:.2,d:.14,c:ec});}
-    if((a.k==='boss'||a.ai==='smash')&&a.n%3===0){for(const f of near(t,1.3))hit(a,f,d);fx({k:'slam',x:t.x,y:t.y,r:1.3,t:.7,d:.08,c:a.k==='boss'?'#ff6b7a':'#e0a060',sd:Math.random()*6});fx({k:'spark',x:t.x,y:t.y-.2,t:.25,d:.08,big:1,c:'#fff6e0'});B.shake=a.k==='boss'?.4:.2;}else{hit(a,t,d);if(a.k==='boss'&&a.n%3===2)fx({k:'warn',x:t.x,y:t.y,r:1.3,t:.95/a.as,fol:t});}
+    if((a.k==='boss'||a.ai==='smash')&&a.n%3===0){sfx('slam');for(const f of near(t,1.3))hit(a,f,d);{const BR=a.k==='boss'?{boss5:1,boss10:0,boss15:3,boss20:2}[(a.spr||'').split(':')[0]]:undefined;if(BR!==undefined&&fxSheet('f'))fx({k:'paint',s:'f',row:BR,x:BR===2?(a.x+t.x)/2:t.x,y:BR===2?(a.y+t.y)/2:t.y,size:BR===2?5:3.6,t:.75,d:.1});else fx({k:'slam',x:t.x,y:t.y,r:1.3,t:.7,d:.08,c:a.k==='boss'?'#ff6b7a':'#e0a060',sd:Math.random()*6});}fx({k:'spark',x:t.x,y:t.y-.2,t:.25,d:.08,big:1,c:'#fff6e0'});B.shake=a.k==='boss'?.4:.2;}else{hit(a,t,d);if(a.k==='boss'&&a.n%3===2)fx({k:'warn',x:t.x,y:t.y,r:1.3,t:.95/a.as,fol:t});}
     if(a.bounce){let from=t;const used=[t];for(let i=0;i<a.bounce;i++){const o=foes.filter(f=>f.hp>0&&!used.includes(f)&&dist(from,f)<=2.2).sort((p,q)=>dist(from,p)-dist(from,q))[0];
       if(!o)break;hit(a,o,a.dmg*.5);fx({p:'arrow',x1:from.x,y1:from.y,x2:o.x,y2:o.y,t:.12,d:.16+i*.12,c:'#ffe9a8'});used.push(o);from=o;}}
     return;}
-  a.castT=.45;const m=a.k==='mag'?a.skill:1;fx({txt:a.skName,x:a.x,y:a.y-.65,t:.9,c:a.col});
+  a.castT=.45;sfx(a.side===0?SFX.skill(a.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol')):'slam');const m=a.k==='mag'?a.skill:1;fx({txt:a.skName,x:a.x,y:a.y-.65,t:.9,c:a.col});
   castSkill(a,t,foes,allies,{B,hit,dist,fx,near,s3,d,m,ang,st});}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function step(dt){if(!B)return;B.t+=dt;
+function step(dt){if(!B)return;if(B.hs>0){B.hs-=dt;return;}B.t+=dt;
   while(B.q.length&&B.q[0].t<=B.t)spawn(B.q.shift().k);
   const E=B.ents,P=E.filter(e=>e.side===0),N=E.filter(e=>e.side===1);
-  for(const a of E){if(a.hp<=0)continue;a.flash-=dt;if(a.regen){a.rg=(a.rg||3)-dt;if(a.rg<=0){a.rg=3;a.hp=Math.min(a.max,a.hp+a.max*a.regen);a.heal=.4;}}if(B.t<a.burnU)a.hp-=a.burnD*dt;if(B.t<a.bleedU)a.hp-=a.bleedD*dt;if(B.t<a.poisonU)a.hp-=a.poisonD*dt;if(a.atkT>0)a.atkT-=dt;if(a.castT>0)a.castT-=dt;if(B.t<a.stun){a.moving=0;continue;}
+  for(const a of E){if(a.hp<=0)continue;a.flash-=dt;if(a.kb>0)a.kb-=dt;if(a.regen){a.rg=(a.rg||3)-dt;if(a.rg<=0){a.rg=3;a.hp=Math.min(a.max,a.hp+a.max*a.regen);a.heal=.4;}}if(B.t<a.burnU)a.hp-=a.burnD*dt;if(B.t<a.bleedU)a.hp-=a.bleedD*dt;if(B.t<a.poisonU)a.hp-=a.poisonD*dt;if(a.atkT>0)a.atkT-=dt;if(a.castT>0)a.castT-=dt;if(B.t<a.stun){a.moving=0;continue;}
     if(a.ai==='heal'){a.hcd=(a.hcd||2)-dt;if(a.hcd<=0){a.hcd=3;const w=N.filter(f=>f!==a&&f.hp>0&&f.hp<f.max).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(w){w.hp=Math.min(w.max,w.hp+w.max*.12);w.heal=.5;B.fx.push({b:1,w:2,x1:a.x,y1:a.y,x2:w.x,y2:w.y,t:.25,c:'#5fd6a8'});}}}
     const foes=a.side?P:N;let t=null,bd=1e9;for(const f of foes){if(f.hp<=0)continue;const d=dist(a,f);if(d<bd){bd=d;t=f;}}
@@ -251,7 +253,7 @@ function step(dt){if(!B)return;B.t+=dt;
   for(const e of B.dead)e.die-=dt;B.dead=B.dead.filter(e=>e.die>0);
   for(const e of E)if(e.hp<=0&&!e.gone){
     if(e.side===0&&(e.reb||B.revive)){if(e.reb)e.reb=0;else B.revive=0;e.hp=e.max*.5;e.inv=B.t+1.2;B.fx.push({txt:L('불굴!','Undying!'),x:e.x,y:e.y-.65,t:.9});B.fx.push({x:e.x,y:e.y,r:.8,t:.4,c:'#ffc94d',fill:1});continue;}
-    e.gone=1;e.die=.45;B.dead.push(e);
+    e.gone=1;e.die=.45;B.dead.push(e);if(e.side===1)sfx('die');
     if(e.ai==='bomb'){for(const f of P)if(f.hp>0&&dist(e,f)<=1.4)hit({},f,e.dmg*4);B.fx.push({k:'boom',x:e.x,y:e.y,r:1.4,t:.5,c:'#ff8a3d'});B.shake=.15;}}
   B.ents=E.filter(e=>e.hp>0);for(const f of B.fx){if(f.fol&&f.fol.hp>0){f.x=f.fol.x;f.y=f.fol.y;}if(f.d>0){f.d-=dt;continue;}if(f.T===undefined)f.T=f.t;f.t-=dt;}B.fx=B.fx.filter(f=>f.t>0);if(B.shake>0)B.shake-=dt;
   const pa=B.ents.some(e=>e.side===0),na=B.ents.some(e=>e.side===1);
@@ -266,7 +268,7 @@ function endBattle(win){let dmgTaken=0;
   let got='';if(win&&S.bag.length<10&&lastRound%5===0){const ks=Object.keys(ITEMS),id=ks[rnd(ks.length)];S.bag.push(id);got='  ·  '+L(ITEMS[id][0]+' 획득','Got '+ITEMS[id][0]);}
   let freed='';const gid=GEN_AT[lastRound];if(win&&gid&&!S.gens.includes(gid)){S.gens.push(gid);freed=gid;for(const u of [...S.board,...S.bench])if(u&&U[u.id].hero)u.star=heroStar();}
   const gate=!win&&(GEN_AT[lastRound]||lastRound>=MAXR);
-  S.gold+=inc;addXp(2+(has('xp')?2:0));if(!gate){S.round++;if(S.round>=3&&(S.round-3)%4===0)offerTac();}S.phase='prep';S.prepT=PREP;if(!S.locked)rollShop();S.locked=false;
+  S.gold+=inc;addXp(2+(has('xp')?2:0));if(!gate){S.round++;if(S.round>=5&&(S.round-5)%8===0)offerTac();}S.phase='prep';S.prepT=PREP;if(!S.locked)rollShop();S.locked=false;
   sfx(win?'win':'lose');toast((win?L('승리!','Victory!'):L('패배  체력 -','Defeat  HP -')+dmgTaken)+got,L('수입 +','Income +')+inc+' ('+L('기본 ','base ')+base+(int?L(' · 이자 ',' · interest ')+int:'')+(sb?L(' · 연속 ',' · streak ')+sb:'')+(win?L(' · 승리 1',' · win 1'):'')+')',1800);
   if(!gate&&S.round===41)playScene('enter4');else if(!gate&&S.round>1&&(S.round-1)%10===0)toast(L(MAPN[reg(S.round)]+'에 들어섰어요','Entering '+MAPN[reg(S.round)]),MAPT[reg(S.round)],3200);
   if(gate)toast(L((GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'흑화된 금별')+'에게 막혔어요  체력 -','Blocked by '+(GEN_AT[lastRound]?U[GEN_AT[lastRound]].n:'Darkened Goldstar')+'  HP -')+dmgTaken,L('이기기 전에는 앞으로 갈 수 없어요. 상점에서 전력을 키워 다시 도전하세요.','You can\'t move on until you win. Build up in the shop and try again.'),3500);
@@ -339,17 +341,24 @@ function hurryEdge(W){const tl=LIMIT-B.t;if(tl>5||tl<=0)return;const a=(tl%1)*.3
   g.addColorStop(0,'rgba(200,20,20,0)');g.addColorStop(1,'rgba(220,30,30,'+a+')');cx.save();cx.fillStyle=g;cx.fillRect(-OX,-OY,FW,FH);cx.restore();}
 /* ---------- battlefield scenery, painted once per size ---------- */
 let fieldC=null,fieldKey='';
-function field(){const key=[cs,dpr,FW,FH,OX,OY,reg(S.round)].join('|');if(fieldC&&fieldKey===key)return fieldC;fieldKey=key;
+function field(){const key=[cs,dpr,FW,FH,OX,OY,reg(S.round),FIELD_IMG[reg(S.round)]?1:0].join('|');if(fieldC&&fieldKey===key)return fieldC;fieldKey=key;
   const v=document.createElement('canvas');v.width=Math.max(1,FW*dpr);v.height=Math.max(1,FH*dpr);const c=v.getContext('2d');c.scale(dpr,dpr);
   paintField(c,FW,FH,cs,OX,OY,reg(S.round));return fieldC=v;}
 /* characters are drawn bigger than their cell (feet stay put) so they read on a phone */
-const SPRK=1.4,SPRW=1.3,SPRH=1.3;
+/* the cached picture box: tall enough for the biggest characters (scale 1.8 = 4 units above the feet) */
+const SPRK=1.4,SPRW=1.3,SPRH=1.9;
 const sprC={};let sprSize=0;
+/* a white silhouette copy of a cached picture, drawn over it for the hit flash */
+const whiteC=new WeakMap();function whiteOf(v){let w=whiteC.get(v);if(!w){w=document.createElement('canvas');w.width=v.width;w.height=v.height;const g=w.getContext('2d');g.drawImage(v,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#fff';g.fillRect(0,0,w.width,w.height);whiteC.set(v,w);}return w;}
 function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.ceil(cs*1.4*SPRK*dpr));if(px!==sprSize){for(const k in sprC)delete sprC[k];sprSize=px;}
   const k=id+st+'|'+md+part;if(sprC[k])return sprC[k];const v=document.createElement('canvas');v.width=Math.ceil(px*SPRW);v.height=Math.ceil(px*SPRH);const c=v.getContext('2d');
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
-const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
+/* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1215a';});
+const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
+  if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
+  c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
 const iconC={};
 /* when the painted sprites have loaded, drop the cached pixel versions and redraw */
 function onSpriteImages(){for(const k in sprC)delete sprC[k];for(const k in iconC)delete iconC[k];try{ui();}catch(e){}}
@@ -373,24 +382,31 @@ function drawUnit(x,y,o){const st=o.star||1,ga=cx.globalAlpha,R=cs*(o.big?.62:[.
     if(g)for(let i=0;i<4;i++){const a=tm*1.6+i*Math.PI/2,px=x+Math.cos(a)*R*.98,py=y+R*.8+Math.sin(a)*R*.34,q=Math.max(2,cs*.04);cx.fillStyle='#fff6c8';cx.fillRect(px-q,py-q,q*2,q*2);}cx.globalAlpha=ga;}
   {const tm=performance.now()/1000+(o.ph||0);let ox=0,oy=0,sx=1,sy=1,rot=0;
     /* walking: lean forward, a small rise as the legs pass and (below) the lower body swinging in stride; standing: breathe and sway */
-    if(o.moving){const ph=tm*Math.PI/.3,up=1-Math.abs(Math.sin(ph));oy-=up*R*.07;rot=(.07+Math.sin(ph)*.02)*(o.face||1);sy+=(up-.5)*.03;}else{const b=Math.sin(tm*2.6);sy+=b*.05;sx-=b*.03;rot=Math.sin(tm*1.3)*.04;}
+    if(o.moving){const ph=tm*Math.PI/.3,up=1-Math.abs(Math.sin(ph));oy-=up*R*.07;rot=(.07+Math.sin(ph)*.02)*(o.face||1);sy+=(up-.5)*.03;}else{const b=Math.sin(tm*2.2),w=Math.sin(tm*.9+(o.ph||0));sy+=b*.035;sx-=b*.02;rot=w*.03;ox+=w*R*.04;oy-=Math.max(0,b)*R*.02;}
     if(o.flash>0)rot-=(o.face||1)*.22*o.flash/.12;
     let fa=1;if(o.atkT>0){const q=atkPose(o,R,cs),A=1.6;ox+=q[0]*A;oy+=q[1]*A;rot+=q[2]*A;sx*=1+(q[3]-1)*A;sy*=1+(q[4]-1)*A;if(q[5]!=null)fa=q[5];}
-    if(o.castT>0){const k=Math.sin(o.castT/.45*Math.PI);oy-=k*R*.55;sx*=1+k*.22;sy*=1+k*.22;}
+    if(o.castT>0){if(o.castMot==='lunge'){/* a skill that is a lunge: crouch, spring at the target, settle back */
+        const k=1-o.castT/.45,dx=o.adx||0,dy=o.ady||0,e=k<.22?-k/.22*.3:k<.4?-.3+(k-.22)/.18*1.3:1-Math.pow((k-.4)/.6,1.6);
+        ox+=dx*e*cs*.55;oy+=dy*e*cs*.55-(k>.22&&k<.5?Math.sin((k-.22)/.28*Math.PI)*R*.25:0);rot+=(o.face||1)*e*.18;sx*=1+Math.max(0,e)*.18;sy*=1-Math.max(0,e)*.1;}
+      else{const k=Math.sin(o.castT/.45*Math.PI);oy-=k*R*.55;sx*=1+k*.22;sy*=1+k*.22;}}
     if(o.flash>0){ox+=Math.sin(tm*90)*R*.09;sx*=1.04;sy*=.95;}
+    if(o.kb>0){const kk=Math.sin(Math.min(1,o.kb/.14)*Math.PI/2);ox+=(o.kbx||0)*R*.5*kk;oy+=(o.kby||0)*R*.32*kk;}
     if(o.born!=null&&B){const k=Math.min(1,(B.t-o.born)/.25);sx*=k;sy*=k;}
     if(o.pop>0){sx*=1+o.pop;sy*=1+o.pop;}
     if(o.die!=null)rot+=(1-o.die/.45)*1.3*(o.face||1);
     cx.save();cx.globalAlpha=ga*fa;cx.translate(x+ox,y+oy+R*.8);cx.rotate(rot);cx.scale(sx*(o.face||1),sy);const bs=o.spr.split(':')[0].replace(/^hanbyeol\d$/,'hanbyeol'),blink=((performance.now()/1000+(o.ph||0)*2.7)%3.4)<.13;
-    const md=o.die!=null?1:o.atkT>0?(STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?1:o.moving?(hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/150+(o.ph||0))%4]:blink?1:(STRIKE[bs]&&Math.floor(performance.now()/520+(o.ph||0))%2?7:0);if(o.spr.indexOf(':dark')>=0||typeof drawSheet3d!=='function'||!drawSheet3d(cx,o,o.spr,R*1.008*SPRK,R*.107-R*.91*SPRK)){const v=sprite(o.spr,st,md,0),DX=-R*1.12*SPRK*SPRW,DY=R*.107-R*2.03*SPRK-R*2.24*SPRK*(SPRH-1),DW=R*2.24*SPRK*SPRW,DH=R*2.24*SPRK*SPRH;
+    const md=o.die!=null?(hasPose(o.spr,'_hit')?16:1):o.atkT>0?(hasPose(o.spr,'_wind')&&1-o.atkT/.3<.38?15:STRIKE[bs]?moveFrame(bs,o.n,1-o.atkT/.3):2):o.castT>0?(hasPose(o.spr,'_wind')&&1-o.castT/.45<.22?15:hasSkill(o.spr)?14:STRIKE[bs]?moveFrame(bs,o.n,1-o.castT/.45):2):o.flash>0?(hasPose(o.spr,'_hit')?16:1):o.moving?(hasWalk(o.spr)?[3,13,4,13]:[3,0,4,0])[Math.floor(performance.now()/150+(o.ph||0))%4]:blink?1:(STRIKE[bs]&&Math.floor(performance.now()/520+(o.ph||0))%2?7:0);if(o.spr.indexOf(':dark')>=0||typeof drawSheet3d!=='function'||!drawSheet3d(cx,o,o.spr,R*1.008*SPRK,R*.107-R*.91*SPRK)){const v=sprite(o.spr,st,md,0),DX=-R*1.12*SPRK*SPRW,DY=R*.107-R*2.03*SPRK-R*2.24*SPRK*(SPRH-1),DW=R*2.24*SPRK*SPRW,DH=R*2.24*SPRK*SPRH;
       /* stride: the picture is drawn in two parts and the part below the hips leans forward and back around the hip line */
       if(o.moving&&o.die==null&&!(o.atkT>0)&&!(o.castT>0)&&!(o.flash>0)&&!hasWalk(o.spr)){const f=1-.36/SPRH,sh=Math.sin(tm*Math.PI/.3)*.2,vh=Math.round(v.height*f);
         cx.save();cx.translate(0,DY+DH*vh/v.height);cx.transform(1,0,sh,1,0,0);cx.drawImage(v,0,vh,v.width,v.height-vh,DX,0,DW,DH*(v.height-vh)/v.height);cx.restore();
         cx.drawImage(v,0,0,v.width,vh+1,DX,DY,DW,DH*(vh+1)/v.height);}
-      else cx.drawImage(v,DX,DY,DW,DH);}
+      else cx.drawImage(v,DX,DY,DW,DH);
+      /* pose change: the picture it had a moment ago fades out over the new one, so poses melt into each other */
+      {const nowT=performance.now();if(o._cv&&o._cv!==v){o._pv=o._cv;o._pt=nowT;}o._cv=v;
+        if(o._pv){const kf=(nowT-o._pt)/80;if(kf<1&&o._pv.width===v.width){const ga0=cx.globalAlpha;cx.globalAlpha=ga0*(1-kf);cx.drawImage(o._pv,DX,DY,DW,DH);cx.globalAlpha=ga0;}else o._pv=null;}}
+      if(o.flash>0){cx.globalAlpha=ga*fa*.42*Math.min(1,o.flash/.1);cx.drawImage(whiteOf(v),DX,DY,DW,DH);}}
     cx.restore();}
   if(B&&o.max&&o.die==null)drawStatus(cx,cs,x,y,R,o,B.t);
-  if(o.flash>0){cx.globalAlpha=ga*.55;cx.beginPath();cx.arc(x,y,R*.8,0,7);cx.fillStyle='#fff';cx.fill();cx.globalAlpha=ga;}
   const ringAt=(r,c,w)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();};
   if(o.sh>0)ringAt(R*.98,'#8fd0ff',3);if(B&&o.inv>B.t)ringAt(R*1.04,'#fff',4);if(o.heal>0)ringAt(R*.9,'#5fd6a8',3);
   cx.textAlign='center';cx.textBaseline='middle';
@@ -451,7 +467,7 @@ const overTray=e=>{const t=$('tray').getBoundingClientRect();return e.clientX>=t
 const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left-OX,e.clientY-r.top-OY,r];};
 cv.addEventListener('pointerdown',e=>{if(S.phase!=='prep')return;const [x,y]=pos(e),s=slotAt(x,y),u=getU(s);
   if(y<cs*3){const h=pv.find(q=>Math.abs(q.x-x)<cs*.65);S.sel=null;ui();if(h){const g=h.k==='boss'&&(GEN_AT[S.round]||(S.round>=MAXR?'geumbyeol':0));$('infoText').innerHTML=g?'<b>'+(g==='geumbyeol'?L('흑화된 금별','Darkened Goldstar'):U[g].n+L(' (흑화)',' (corrupted)'))+'</b> '+(g==='geumbyeol'?L('세 별을 떨어뜨린 그믐별. 이 싸움이 마지막이에요.','The dark star the three stars cast down. This is the final fight.'):L('어둠에 물든 금별의 장군. 이기면 풀려나 상점에 나와요. 이기기 전에는 앞으로 못 가요.','A general of Goldstar, corrupted by darkness. Win to free them into the shop. You can\'t move on until you do.')):'<b>'+EN[h.k][0]+'</b> '+EN[h.k][1];}return;}
-  if(u&&S.selItem!=null){const id=S.bag[S.selItem];u.items=u.items||[];if(u.items.length>=2)toast(L('아이템은 유닛 하나에 2개까지예요','Up to 2 items per unit'));else{u.items.push(id);S.bag.splice(S.selItem,1);toast(U[u.id].n+': '+ITEMS[id][0]+L(' 장착',' equipped'));}S.selItem=null;ui();return;}
+  if(u&&S.selItem!=null){const id=S.bag[S.selItem];u.items=u.items||[];if(u.items.length>=2)toast(L('아이템은 유닛 하나에 2개까지예요','Up to 2 items per unit'));else{u.items.push(id);S.bag.splice(S.selItem,1);sfx('equip');toast(U[u.id].n+': '+ITEMS[id][0]+L(' 장착',' equipped'));}S.selItem=null;ui();return;}
   if(!u){if(S.sel&&s){move(S.sel,s);}else{S.sel=null;ui();}return;}
   drag={from:s,u,x,y,sx:x,sy:y,moved:false};try{cv.setPointerCapture(e.pointerId);}catch(_){}} );
 cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y,r]=pos(e);drag.x=x;drag.y=y;
@@ -479,7 +495,7 @@ let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
   if(S.phase==='battle')for(let i=0;i<S.speed&&B;i++)step(dt);
   else if(S.phase==='prep'&&S.prepT!=null&&!S.pick&&!SCN&&$('help').hidden&&$('diff').hidden&&$('over').hidden&&!drag){const pv=Math.ceil(S.prepT);S.prepT-=dt;if(S.prepT>0&&Math.ceil(S.prepT)<pv&&pv<=6)sfx('tick');if(S.prepT<=0){S.prepT=0;$('goBtn').onclick();if(S.phase==='prep'&&!SCN)S.prepT=5;}}
   draw();requestAnimationFrame(frame);}
-function start(data){newGame();drawTitle();if(typeof SPRITES_READY!=='undefined'&&SPRITES_READY)setTimeout(onSpriteImages,0);
+function start(data){for(const n of 'abcdefghi')fxSheet(n);newGame();drawTitle();if(typeof SPRITES_READY!=='undefined'&&SPRITES_READY)setTimeout(onSpriteImages,0);
   $('dex').innerHTML=UNITS.map(u=>'<div class="dx"><img alt="" src="'+icon(u.id)+'"><div><b>'+u.n+'</b> <small>'+RACE[u.r].n+'·'+CLS[u.k].n+' · '+u.cost+L('골드',' gold')+'</small><br>'+skText(u.id,1)+'</div></div>').join('');
   if(data&&data.s){try{Object.assign(S,data.s);S.phase='prep';S.sel=null;S.prepT=PREP;ui();}catch(e){newGame();}}
   $('diff').hidden=!!(data&&data.s);resize();requestAnimationFrame(frame);}

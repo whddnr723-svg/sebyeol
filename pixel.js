@@ -178,30 +178,39 @@ function drawPixInBox(c,id,st,stage,mood){const v=pixCanvas(id,st,stage,mood),h=
 function drawSprite(c,id,st,mood,part){let stage=0;if(id.indexOf('hanbyeol')===0){stage=+id.slice(8)||0;id='hanbyeol';}
   if(part)return;const ikey=id==='hanbyeol'?'hanbyeol'+Math.max(0,Math.min(5,stage)):id,img=SPRITE_IMG[ikey];
   /* while striking or casting the painted attack pose replaces the standing picture; while walking, the two stride poses */
-  if(img){const hit=typeof mood==='string'||mood===2||mood===5||mood===6||mood===11,am=hit?SPRITE_IMG[ikey+'_atk']:mood===3?SPRITE_IMG[ikey+'_walk1']:mood===4?SPRITE_IMG[ikey+'_walk2']:mood===13?SPRITE_IMG[ikey+'_walk3']:null;if(am&&!hit){/* stride pictures: keep the head over the same spot from frame to frame (the frames already share one scale) */
+  if(img){const hit=typeof mood==='string'||mood===2||mood===5||mood===6||mood===11||mood===14||mood===15||mood===16,am=mood===15?SPRITE_IMG[ikey+'_wind']:mood===16?SPRITE_IMG[ikey+'_hit']:hit?(mood===14&&SPRITE_IMG[ikey+'_skill']||SPRITE_IMG[ikey+'_atk']):mood===3?SPRITE_IMG[ikey+'_walk1']:mood===4?SPRITE_IMG[ikey+'_walk2']:mood===13?SPRITE_IMG[ikey+'_walk3']:null;if(am&&!hit){/* stride pictures: keep the head over the same spot from frame to frame (the frames already share one scale) */
       const wk=mood===13?ikey+'_walk3':ikey+(mood===3?'_walk1':'_walk2'),hb=headBox(wk,am),k=1;
-      c.save();c.translate((.5-hb.x/am.width)*2.25*am.width/am.height*k+.06,.9*(1-k));c.scale(k,k);drawImgInBox(c,am,id,st||1,0,true);c.restore();return;}
-    drawImgInBox(c,am||img,id,st||1,mood||0,!!am);return;}
+      c.save();c.translate((.5-hb.x/am.width)*2.25*am.width/am.height*k+.06,.9*(1-k));c.scale(k,k);drawImgInBox(c,am,ikey,st||1,0,true);c.restore();return;}
+    drawImgInBox(c,am||img,ikey,st||1,mood||0,!!am);return;}
   if(!PIXU[id])return;drawPixInBox(c,id,st,stage,mood||0);}
 /* ---------- painted sprites (sprites/<id>.png, cut from the ChatGPT sheets by tools_cut_sprites.py) ----------
    They replace the pixel art once loaded; until then (and for units without a picture) the pixel art is used.
    Static pictures still move with the attack poses; here they also lean into strikes, bob while walking,
    and get a silver (2 stars) or gold (3 stars) rim light. */
-const SPRITE_IMG={},IMG_SCALE={boss5:1.25,boss10:1.25,boss15:1.25,boss20:1.3,geumbyeol:1.15,mugyeol:1.12,duduri:1.15,baeksan:1.12,gaon:1.12,bear:1.08,elder:1.05,wyvern:1,ogre:1.25,shield:1.05,shaman:1.05,bomber:.86,bat:1.1};
+const SPRITE_IMG={},IMG_SCALE={hanbyeol0:0.84,hanbyeol1:0.9,hanbyeol2:0.96,hanbyeol3:1.02,hanbyeol4:1.08,hanbyeol5:1.12,sword:1,sling:0.86,mage:1,archer:1,ninja:0.95,paladin:1.12,mugyeol:1.12,duduri:1.35,baeksan:1.12,gaon:1.05,geumbyeol:1.1,boss5:1.3,boss10:1.45,boss15:1.6,boss20:1.75,wolf:1,wolfking:1.15,bear:1.3,fox:0.94,panther:0.94,hawk:1,ember:0.74,rock:1.4,shade:1,wind:0.84,bolt:0.94,whelp:0.74,salam:0.95,stardrake:1,elder:1.1,mireu:1,wyvern:1.2,grunt:0.95,bat:0.8,skull:1.0,ogre:1.6,shield:1.3,shaman:1.08,bomber:0.62};
 const IMG_IDS=['hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','mugyeol','duduri','baeksan','gaon','geumbyeol','boss5','boss10','boss15','boss20',
   'sword','sling','mage','archer','ninja','paladin','wolf','wolfking','bear','fox','panther','hawk','ember','rock','shade','wind','bolt','whelp','salam','stardrake','elder','mireu','wyvern',
   'grunt','bat','skull','ogre','shield','shaman','bomber'];
 /* units that also have a painted attack pose (sprites/<id>_atk.png) */
-const ATK_IDS=['archer','baeksan','bear','bolt','boss10','boss15','boss20','boss5','duduri','elder','ember','fox','gaon','geumbyeol','hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','hawk','mage','mireu','mugyeol','ninja','paladin','panther','rock','salam','shade','sling','stardrake','sword','whelp','wind','wolf','wolfking','wyvern'];
+const ATK_IDS=['archer','baeksan','bat','bear','bolt','bomber','boss10','boss15','boss20','boss5','duduri','elder','ember','fox','gaon','geumbyeol','grunt','hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','hawk','mage','mireu','mugyeol','ninja','ogre','paladin','panther','rock','salam','shade','shaman','shield','skull','sling','stardrake','sword','whelp','wind','wolf','wolfking','wyvern'];
 /* units that also have painted walking poses: sprites/<id>_walk1.png and _walk2.png (the two steps, legs apart) and _walk3.png (legs passing) */
+/* units that also have a painted skill pose (sprites/<id>_skill.png), shown while the skill is cast; mood 14 */
+/* units with a wind-up picture (<id>_wind.png, mood 15, just before a strike) and a being-hit picture (<id>_hit.png, mood 16) */
+const WIND_IDS=['archer','baeksan','bat','bear','bolt','bomber','boss10','boss15','boss20','boss5','duduri','elder','ember','fox','gaon','geumbyeol','grunt','hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','hawk','mage','mireu','mugyeol','ninja','ogre','paladin','panther','rock','salam','shade','shaman','shield','skull','sling','stardrake','sword','whelp','wind','wolf','wolfking','wyvern'],HIT_IDS=['archer','baeksan','bat','bear','bolt','bomber','boss10','boss15','boss20','boss5','duduri','elder','ember','fox','gaon','geumbyeol','grunt','hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','hawk','mage','mireu','mugyeol','ninja','ogre','paladin','panther','rock','salam','shade','shaman','shield','skull','sling','stardrake','sword','whelp','wind','wolf','wolfking','wyvern'];
+function hasPose(spr,suf){return !!SPRITE_IMG[spr.split(':')[0]+suf];}
+const SKILL_IDS=['archer','baeksan','bear','bolt','boss10','boss15','boss20','boss5','duduri','elder','ember','fox','gaon','geumbyeol','hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','hawk','mage','mireu','mugyeol','ninja','paladin','panther','rock','salam','shade','sling','stardrake','sword','whelp','wind','wolf','wolfking','wyvern'];
+function hasSkill(spr){return !!SPRITE_IMG[spr.split(':')[0]+'_skill'];}
 const WALK_IDS=['hanbyeol0','hanbyeol1','hanbyeol2','hanbyeol3','hanbyeol4','hanbyeol5','mugyeol','duduri','gaon','geumbyeol','boss5','boss10','boss15','boss20','sword','sling','mage','archer','ninja','paladin','ember','rock','shade','wind','bolt','wolf','wolfking','bear','fox','panther','hawk','baeksan','grunt','bat','skull','ogre','shield','shaman','bomber','whelp','salam','stardrake','elder','mireu','wyvern'];
 function hasWalk(spr){const k=spr.split(':')[0];return !!(SPRITE_IMG[k+'_walk1']&&SPRITE_IMG[k+'_walk2']);}
 var SPRITES_READY=false;
-if(typeof Image!=='undefined'&&typeof document!=='undefined'&&document.createElement){let left=IMG_IDS.length+ATK_IDS.length+WALK_IDS.length*3;const done=()=>{if(--left>0)return;SPRITES_READY=true;if(typeof onSpriteImages==='function')onSpriteImages();};
-  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1204a';}
-  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1204a';}
-  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1204a';}}
-function drawImgInBox(c,img,id,st,mood,pose){let h=2.25*(IMG_SCALE[id]||1),w=h*img.width/img.height;if(w>2.9){h*=2.9/w;w=2.9;}
+if(typeof Image!=='undefined'&&typeof document!=='undefined'&&document.createElement){let left=IMG_IDS.length+ATK_IDS.length+WALK_IDS.length*3+SKILL_IDS.length+WIND_IDS.length+HIT_IDS.length;const done=()=>{if(--left>0)return;SPRITES_READY=true;if(typeof onSpriteImages==='function')onSpriteImages();};
+  for(const k of IMG_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k]=im;done();};im.onerror=done;im.src='sprites/'+k+'.png?v=1215a';}
+  for(const k of WALK_IDS)for(const n of [1,2,3]){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_walk'+n]=im;done();};im.onerror=done;im.src='sprites/'+k+'_walk'+n+'.png?v=1215a';}
+  for(const k of WIND_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_wind']=im;done();};im.onerror=done;im.src='sprites/'+k+'_wind.png?v=1215a';}
+  for(const k of HIT_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_hit']=im;done();};im.onerror=done;im.src='sprites/'+k+'_hit.png?v=1215a';}
+  for(const k of SKILL_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_skill']=im;done();};im.onerror=done;im.src='sprites/'+k+'_skill.png?v=1215a';}
+  for(const k of ATK_IDS){const im=new Image();im.onload=()=>{SPRITE_IMG[k+'_atk']=im;done();};im.onerror=done;im.src='sprites/'+k+'_atk.png?v=1215a';}}
+function drawImgInBox(c,img,id,st,mood,pose){let h=2.25*(IMG_SCALE[id]||1),w=h*img.width/img.height;if(w>2.9){h*=2.9/w;w=2.9;}if(h>3.9){w*=3.9/h;h=3.9;}
   const strike=typeof mood==='string'||mood===5||mood===6||mood===11,raise=mood===2||mood===8,walk=mood===3?1:mood===4?-1:0;
   c.save();c.translate(0,.9);c.rotate(pose?0:strike?.12:raise?-.06:mood===7?.03:0);c.translate(0,walk?-.04:0);
   if(st>=2){c.shadowColor=st>=3?'rgba(255,205,80,.95)':'rgba(220,235,255,.85)';c.shadowBlur=st>=3?14:9;}

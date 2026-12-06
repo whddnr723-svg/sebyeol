@@ -1,0 +1,2 @@
+Sound samples in this folder come from "RPG Sound Pack" by artisticdude (opengameart.org/content/rpg-sound-pack), licence CC0.
+Converted to mono 22 kHz and trimmed.
