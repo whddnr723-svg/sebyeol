@@ -28,7 +28,7 @@ const I18N={
 "해별의 백성 3종: 전투 시작 때 모든 아군에게 보호막 (체력의 15%)":"People of Sunstar (3): all allies start each battle with a shield (15% of HP)",
 "6종: 보호막이 체력의 35%로 커짐":"(6): shield grows to 35% of HP",
 "달별의 무리 3종: 달별 공격 속도 +25%, 때린 만큼 15% 회복":"Pack of Moonstar (3): Moonstar units +25% attack speed, heal 15% of damage dealt",
-"6종: 공격 속도 +60%, 30% 회복":"(6): +60% attack speed, heal 30%",
+"6종: 공격 속도 +40%, 20% 회복":"(6): +40% attack speed, heal 20%",
 "샛별의 물족 3종: 샛별 공격력 +20%, 맞은 적이 느려짐, 쓰러질 때 폭발":"Kin of Dawnstar (3): Dawnstar units +20% damage, hits slow, they explode when they fall",
 "6종: 공격력 +50%, 더 느려짐, 폭발 2배":"(6): +50% damage, stronger slow, double explosion",
 "전사 받는 피해 -20%, 위급할 때 2초 무적":"Warriors take 20% less damage, 2s invincible when nearly dead",
