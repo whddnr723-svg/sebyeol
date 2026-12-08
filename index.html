@@ -27,8 +27,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>한별전: 도깨비 디펜스 · Dokkaebi Defense</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="style.js?v=1208f" charset="utf-8"></script>
-<script src="theme.js?v=1208f" charset="utf-8"></script>
+<script src="style.js?v=1208g" charset="utf-8"></script>
+<script src="theme.js?v=1208g" charset="utf-8"></script>
 
 <div id="app">
   <div id="top">
@@ -63,7 +63,7 @@
     <div id="sellZone" hidden></div>
   </div>
   <div id="scene" hidden><button id="sceneSkip" type="button">건너뛰기</button><div class="sbox"><canvas id="sceneFace" width="120" height="120"></canvas><div class="stx"><b id="sceneName"></b><p id="sceneText"></p><small>눌러서 계속</small></div></div></div>
-  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1208f" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
+  <div class="modal intro" id="diff" hidden><div class="sheet"><img id="titleImg" src="cover.jpg?v=1208g" alt="" width="1280" height="720"><h2 class="title">한별전<small>도깨비 디펜스</small></h2><button id="pressStart" type="button">눌러서 시작</button><p>하늘에서 가장 찬란하던 금별을 세 별이 시기해 떨어뜨렸어요. 잊힌 금별은 그믐별이 되어 복수했고, 저승 문이 열렸어요. 금별의 환생인 줄 모르는 소년 한별이 세 별의 제자들과 함께 다섯 고을을 넘어요.</p><button class="tcard" id="d_resume" type="button" hidden><b>이어하기</b><span id="resumeInfo"></span></button>
     <h2>난이도를 고르세요</h2>
     <button class="tcard" id="d_normal" type="button"><b>보통</b><span>처음 해 보는 분께 맞아요.</span></button>
     <button class="tcard" id="d_hard" type="button"><b>어려움</b><span>조합과 전술을 맞춰야 깰 수 있어요.</span></button>
@@ -83,19 +83,19 @@
   </div></div>
 </div>
 
-<script src="data.js?v=1208f" charset="utf-8"></script>
-<script src="field.js?v=1208f" charset="utf-8"></script>
-<script src="pixel.js?v=1208f" charset="utf-8"></script>
-<script src="hero.js?v=1208f" charset="utf-8"></script>
-<script src="people.js?v=1208f" charset="utf-8"></script>
-<script src="beasts.js?v=1208f" charset="utf-8"></script>
-<script src="spirits.js?v=1208f" charset="utf-8"></script>
-<script src="foes.js?v=1208f" charset="utf-8"></script>
-<script src="fx.js?v=1208f" charset="utf-8"></script>
-<script src="skills.js?v=1208f" charset="utf-8"></script>
-<script src="story.js?v=1208f" charset="utf-8"></script>
-<script src="en.js?v=1208f" charset="utf-8"></script>
-<script src="sfx.js?v=1208f" charset="utf-8"></script>
+<script src="data.js?v=1208g" charset="utf-8"></script>
+<script src="field.js?v=1208g" charset="utf-8"></script>
+<script src="pixel.js?v=1208g" charset="utf-8"></script>
+<script src="hero.js?v=1208g" charset="utf-8"></script>
+<script src="people.js?v=1208g" charset="utf-8"></script>
+<script src="beasts.js?v=1208g" charset="utf-8"></script>
+<script src="spirits.js?v=1208g" charset="utf-8"></script>
+<script src="foes.js?v=1208g" charset="utf-8"></script>
+<script src="fx.js?v=1208g" charset="utf-8"></script>
+<script src="skills.js?v=1208g" charset="utf-8"></script>
+<script src="story.js?v=1208g" charset="utf-8"></script>
+<script src="en.js?v=1208g" charset="utf-8"></script>
+<script src="sfx.js?v=1208g" charset="utf-8"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n);
@@ -362,7 +362,14 @@ const SAVE_KEY='sebyeol-save';let saveOK=false;/* off for the blank run made at 
 function saveRun(){if(!saveOK||!S||S.phase!=='prep'||S.hp<=0||!$('diff').hidden)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(Object.assign({},S,{sel:null,selItem:null})));}catch(e){}}
 function loadRun(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return o&&o.round&&o.board?o:null;}catch(e){return null;}}
 function dropRun(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
-function useRun(o){S=o;S.phase='prep';S.sel=null;S.selItem=null;S.prepT=PREP;B=null;let m=0;for(const u of [...S.board,...S.bench])if(u&&u.uid>=m)m=u.uid+1;uid=Math.max(uid,m);}
+/* a run saved by an older version may lack newer fields or hold units that no longer exist: rebuild it on top of
+   a fresh run so the game can always draw it */
+function fixRun(o){const base={round:1,gold:6,hp:100,level:3,xp:0,streak:0,board:[],bench:[],shop:[],locked:false,tac:[],pick:null,bag:[],gens:[],speed:1,diff:'hard'};
+  const r=Object.assign({},base,o);const ok=u=>u&&typeof u==='object'&&U[u.id]?Object.assign(u,{star:Math.max(1,Math.min(3,u.star|0||1)),items:Array.isArray(u.items)?u.items.filter(i=>ITEMS[i]):[]}):null;
+  r.board=Array.from({length:COLS*PROWS},(_,i)=>ok((o.board||[])[i]));r.bench=Array.from({length:BENCH},(_,i)=>ok((o.bench||[])[i]));
+  for(const k of ['tac','bag','gens','shop'])if(!Array.isArray(r[k]))r[k]=[];r.bag=r.bag.filter(i=>ITEMS[i]);r.shop=r.shop.map(id=>U[id]?id:null);
+  if(!r.board.some(Boolean)&&!r.bench.some(Boolean))r.board[10]={uid:1,id:'hanbyeol',star:1};if(r.pick&&!Array.isArray(r.pick))r.pick=null;if(!DIFF[r.diff])r.diff='hard';return r;}
+function useRun(o){S=fixRun(o);S.phase='prep';S.sel=null;S.selItem=null;S.prepT=PREP;B=null;let m=0;for(const u of [...S.board,...S.bench])if(u&&u.uid>=m)m=u.uid+1;uid=Math.max(uid,m);}
 function showTitle(){const o=loadRun();$('d_resume').hidden=!o;if(o)$('resumeInfo').textContent=L(o.round+'라운드 · '+DIFF[o.diff][0]+' · 체력 '+o.hp+'  (다른 난이도를 고르면 새로 시작해요)','Round '+o.round+' · '+DIFF[o.diff][0]+' · HP '+o.hp+'  (picking a difficulty starts over)');$('over').hidden=true;$('diff').hidden=false;}
 function resumeRun(){const o=loadRun();if(!o)return;useRun(o);saveOK=true;$('over').hidden=true;$('diff').hidden=true;MUSIC.set('home');ui();}
 function leaveRun(){if(S&&S.phase==='prep')saveRun();const o=loadRun();if(o)useRun(o);else if(S){S.phase='prep';B=null;}MUSIC.set('home');showTitle();ui();}
@@ -453,7 +460,7 @@ function sprite(id,st,md,part){md=md||0;part=part||0;const px=Math.max(16,Math.c
   c.translate(v.width/2,v.height-px/2);c.scale(px/2*.9,px/2*.9);const dk=id.endsWith(':dark');drawSprite(c,dk?id.slice(0,-5):id,st,md,part);
   if(dk){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(40,0,50,.5)';c.fillRect(0,0,px,px);c.globalCompositeOperation='source-over';}return sprC[k]=v;}
 /* painted item icons (items/<id>.jpg), cropped to a gold-rimmed round badge; the code-drawn ones are used until they load */
-const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1208f';});
+const ITEM_IMG={};if(typeof Image!=='undefined')['blade','armor','glove','tome','fang','guard','scope','charm','claw'].forEach(k=>{const im=new Image();im.onload=()=>{ITEM_IMG[k]=im;delete itemC[k];try{ui();}catch(e){}};im.src='items/'+k+'.jpg?v=1208g';});
 const itemC={};function itemCv(id){if(itemC[id])return itemC[id];const v=document.createElement('canvas');v.width=v.height=64;const c=v.getContext('2d');
   if(ITEM_IMG[id]){v.width=v.height=96;c.save();c.beginPath();c.arc(48,48,45,0,7);c.clip();c.drawImage(ITEM_IMG[id],0,0,96,96);c.restore();c.strokeStyle='#e8c77a';c.lineWidth=3;c.beginPath();c.arc(48,48,44,0,7);c.stroke();try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
   c.translate(32,32);c.scale(30,30);drawItem(c,id);try{v.url=v.toDataURL();}catch(e){v.url='';}return itemC[id]=v;}
@@ -607,10 +614,13 @@ if(document.addEventListener)document.addEventListener('click',e=>{const b=e.tar
 $('againBtn').onclick=()=>showTitle();$('d_resume').onclick=()=>resumeRun();$('exitBtn').onclick=()=>leaveRun();
 for(const k of Object.keys(DIFF))$('d_'+k).onclick=()=>{newGame(k);track('game_start',{difficulty:k});playScene('prologue');};
 
-let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+/* the next frame is booked first and each frame's work is guarded, so one error (e.g. an odd old save) cannot
+   freeze the field for good */
+let last=0,frameErr=0;function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  try{
   if(S.phase==='battle')for(let i=0;i<S.speed&&B;i++)step(dt);
   else if(S.phase==='prep'&&S.prepT!=null&&!S.pick&&!SCN&&$('help').hidden&&$('diff').hidden&&$('over').hidden&&!drag){const pv=Math.ceil(S.prepT);S.prepT-=dt;if(S.prepT>0&&Math.ceil(S.prepT)<pv&&pv<=6)sfx('tick');if(S.prepT<=0){S.prepT=0;$('goBtn').onclick();if(S.phase==='prep'&&!SCN)S.prepT=5;}}
-  draw();requestAnimationFrame(frame);}
+  draw();}catch(e){if(frameErr++<3)console.error('frame',e);}}
 function start(data){for(const n of 'abcdefghijk')fxSheet(n);newGame();drawTitle();if(typeof SPRITES_READY!=='undefined'&&SPRITES_READY)setTimeout(onSpriteImages,0);
   $('dex').innerHTML=UNITS.map(u=>'<div class="dx"><img alt="" src="'+icon(u.id)+'"><div><b>'+u.n+'</b> <small>'+RACE[u.r].n+'·'+CLS[u.k].n+' · '+u.cost+L('골드',' gold')+'</small><br>'+skText(u.id,1)+'</div></div>').join('');
   if(data&&data.s){try{Object.assign(S,data.s);S.phase='prep';S.sel=null;S.prepT=PREP;ui();}catch(e){newGame();}}
